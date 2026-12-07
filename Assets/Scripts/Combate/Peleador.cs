@@ -303,7 +303,7 @@ public class Peleador : MonoBehaviour
         ActualizarBarra();
     }
 
-    void ActualizarBarra()
+    public void ActualizarBarra()
     {
         if (barraFill == null || barraFillRt == null) return;
         float pct = vidaMax > 0 ? Mathf.Clamp01((float)vida / vidaMax) : 0f;
