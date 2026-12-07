@@ -1,0 +1,77 @@
+PASO 1 - EXPORTACION Y CLASIFICACION DE LOGS DE CLOUD CODE
+Ambiente: development | Proyecto: 5906c36b-06d8-410b-91be-cf367616022a
+Rango: now-30d -> now
+Fecha UTC: 2026-12-07T02:47:00.6414620Z
+Paginas leidas: 5 | Registros: 468 | Total informado por el servicio: 0
+
+POR SEVERIDAD
+  INFO     456
+  ERROR    12
+
+TOP FIRMAS (errores recurrentes)
+  176x  operacion=""EstadoInicial"" id=""<hex>"" resultado=""ok"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-12-06T22:20:16.907Z | ultima: 2026-12-07T02:46:18.632Z
+  143x  operacion=""ComprarHeroe"" id=""<hex>"" resultado=""ok"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-12-06T22:20:24.928Z | ultima: 2026-12-07T02:46:19.042Z
+   46x  operacion=""ComprarHeroe"" id=""<hex>"" resultado=""rechazada"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-11-24T05:19:30.148Z | ultima: 2026-12-07T02:38:33.71Z
+   42x  operacion=""ResolverCombate"" id=""<hex>"" resultado=""ok"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-12-06T22:20:27.433Z | ultima: 2026-12-07T01:01:59.546Z
+   27x  operacion=""ResolverCombate"" id=""<hex>"" resultado=""rechazada"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-11-24T05:19:33.353Z | ultima: 2026-12-06T22:26:55.212Z
+    8x  operacion=""HoraDelServidor"" id=""-"" resultado=""ok"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-11-24T05:19:29.54Z | ultima: 2026-12-06T22:18:38.709Z
+    4x  Unhandled exception in module QuizzerMatch | PartidaException | Código de partida no válido.
+        primera: 2026-11-25T04:11:12.195Z | ultima: 2026-12-06T23:01:26.91Z
+    3x  operacion=""BuscarRival"" id=""-"" resultado=""error"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-11-24T05:19:30.461Z | ultima: 2026-11-24T05:30:01.422Z
+    3x  Unhandled exception in module Tienda | ApiException | Bad Request
+        primera: 2026-11-24T05:19:30.466Z | ultima: 2026-11-24T05:30:01.423Z
+    3x  Fallo en BuscarRival: " at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response) at Unity.Services.CloudCode.Shared.HttpA... | Unity.Services.CloudCode.Shared.ApiException | Bad Request
+        primera: 2026-11-24T05:19:30.461Z | ultima: 2026-11-24T05:30:01.422Z
+    3x  operacion=""BuscarRival"" id=""-"" resultado=""ok"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-11-24T05:34:59.149Z | ultima: 2026-12-06T22:18:31.01Z
+    2x  operacion=""EstadoInicial"" id=""-"" resultado=""ok"" duracionMs=<n> lecturas=<n> lecturasCloudSave=<n> lecturasRemoteConfig=<n> escrituras=<n>
+        primera: 2026-12-07T02:38:30.484Z | ultima: 2026-12-07T02:46:11.321Z
+
+ERRORES (12)
+  2026-12-06T23:01:26.91Z | PartidaException | Código de partida no válido.
+    Unhandled exception in module QuizzerMatch
+  2026-12-06T23:01:25.333Z | PartidaException | Código de partida no válido.
+    Unhandled exception in module QuizzerMatch
+  2026-12-06T22:54:14.077Z | PartidaException | Código de partida no válido.
+    Unhandled exception in module QuizzerMatch
+  2026-11-25T04:11:12.195Z | PartidaException | Código de partida no válido.
+    Unhandled exception in module QuizzerMatch
+  2026-11-24T05:39:36.945Z | KeyNotFoundException | The given key 'entorno_real' was not present in the dictionary.
+    Unhandled exception in module Tienda
+  2026-11-24T05:39:36.94Z | System.Collections.Generic.KeyNotFoundException | The given key 'entorno_real' was not present in the dictionary.
+    Fallo en ForzarErrorPrueba: "   at Tienda.Funciones.ForzarErrorPrueba(IExecutionContext context, String motivo) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 740"
+  2026-11-24T05:30:01.423Z | ApiException | Bad Request
+    Unhandled exception in module Tienda
+  2026-11-24T05:30:01.422Z | Unity.Services.CloudCode.Shared.ApiException | Bad Request
+    Fallo en BuscarRival: "   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)
+   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)
+   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)
+   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 94
+   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 51"
+  2026-11-24T05:22:52.315Z | ApiException | Bad Request
+    Unhandled exception in module Tienda
+  2026-11-24T05:22:52.314Z | Unity.Services.CloudCode.Shared.ApiException | Bad Request
+    Fallo en BuscarRival: "   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)
+   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)
+   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)
+   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 94
+   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 51"
+  2026-11-24T05:19:30.466Z | ApiException | Bad Request
+    Unhandled exception in module Tienda
+  2026-11-24T05:19:30.461Z | Unity.Services.CloudCode.Shared.ApiException | Bad Request
+    Fallo en BuscarRival: "   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)
+   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)
+   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)
+   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 94
+   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\Users\USER\Desktop\Quizzerttack\Tienda\Funciones.cs:line 51"
+
+JSON resumen: resumen-logs-development-20261206-214633.json
+JSON crudo:   logs-development-20261206-214633.json
+CSV errores:  errores-development-20261206-214633.csv

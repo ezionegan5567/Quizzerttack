@@ -1,0 +1,16 @@
+PASO 1 - EXPORTACION Y CLASIFICACION DE LOGS DE CLOUD CODE
+Ambiente: production | Proyecto: 5906c36b-06d8-410b-91be-cf367616022a
+Rango: now-30d -> now
+Fecha UTC: 2026-12-07T03:03:51.7871029Z
+Paginas leidas: 1 | Registros: 0 | Total informado por el servicio: 0
+
+POR SEVERIDAD
+
+TOP FIRMAS (errores recurrentes)
+  (sin registros en el rango)
+
+ERRORES (0)
+  (ninguno)
+
+JSON resumen: resumen-logs-production-20261206-220347.json
+JSON crudo:   logs-production-20261206-220347.json

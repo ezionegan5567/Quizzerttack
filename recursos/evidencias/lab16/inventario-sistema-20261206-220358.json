@@ -1,0 +1,292 @@
+{
+    "paso":  6,
+    "ambito":  "Inventario del sistema desplegado",
+    "fechaUtc":  "2026-12-07T03:03:58.1480181Z",
+    "proyecto":  "5906c36b-06d8-410b-91be-cf367616022a",
+    "ambientes":  [
+                      {
+                          "ambiente":  "development",
+                          "modulos":  [
+                                          {
+                                              "nombre":  "QuizzerMatch",
+                                              "modificado":  "2026-12-01T04:47:04",
+                                              "creado":  "2026-11-25T02:09:07",
+                                              "lenguaje":  "CS",
+                                              "endpointCount":  8,
+                                              "endpoints":  [
+                                                                "CancelQuickMatch",
+                                                                "CreateMatch",
+                                                                "GetActiveMatch",
+                                                                "GetMatchState",
+                                                                "GetProtocolVersion",
+                                                                "JoinMatch",
+                                                                "PlayMove",
+                                                                "QuickMatch"
+                                                            ]
+                                          },
+                                          {
+                                              "nombre":  "Tienda",
+                                              "modificado":  "2026-12-06T22:19:02",
+                                              "creado":  "2026-11-24T05:13:23",
+                                              "lenguaje":  "CS",
+                                              "endpointCount":  14,
+                                              "endpoints":  [
+                                                                "BuscarRival",
+                                                                "ComprarHeroe",
+                                                                "DesbloquearNodo",
+                                                                "EstadoInicial",
+                                                                "ForzarErrorPrueba",
+                                                                "HoraDelServidor",
+                                                                "PublicarInventario",
+                                                                "ReclamarBonusBienvenida",
+                                                                "RepetirCombate",
+                                                                "ResolverCombate",
+                                                                "ResolverCombateProgresion",
+                                                                "ResolverCombatePvp",
+                                                                "VistaEvento",
+                                                                "VistaTemporada"
+                                                            ]
+                                          }
+                                      ],
+                          "indices":  [
+                                          {
+                                              "id":  "nivel_1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "default",
+                                              "campos":  "nivel asc=True"
+                                          },
+                                          {
+                                              "id":  "trofeos_-1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "default",
+                                              "campos":  "trofeos asc=False"
+                                          },
+                                          {
+                                              "id":  "nivel_1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "public",
+                                              "campos":  "nivel asc=True"
+                                          },
+                                          {
+                                              "id":  "trofeos_-1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "public",
+                                              "campos":  "trofeos asc=False"
+                                          }
+                                      ],
+                          "leaderboards":  [
+                                               {
+                                                   "id":  "trofeos_dvsc",
+                                                   "nombre":  "Trofeos del curso"
+                                               }
+                                           ],
+                          "politicaProyecto":  [
+                                                   {
+                                                       "sid":  "DenyPlayerWriteLeaderboards",
+                                                       "efecto":  "Deny",
+                                                       "principal":  "Player",
+                                                       "acciones":  "Write",
+                                                       "recurso":  "urn:ugs:leaderboards:/**"
+                                                   }
+                                               ],
+                          "politicaJugador":  [
+
+                                              ],
+                          "remoteConfig":  [
+
+                                           ],
+                          "remoteConfigEntradas":  [
+
+                                                   ],
+                          "errores":  [
+                                          "Remote Config no se pudo exportar (401: el CLI de Hub no tiene permiso de Remote Config Admin); las llaves se toman del codigo."
+                                      ]
+                      },
+                      {
+                          "ambiente":  "production",
+                          "modulos":  [
+                                          {
+                                              "nombre":  "QuizzerMatch",
+                                              "modificado":  "2026-11-05T23:05:05",
+                                              "creado":  "2026-11-05T23:05:04",
+                                              "lenguaje":  "CS",
+                                              "endpointCount":  5,
+                                              "endpoints":  [
+                                                                "CreateMatch",
+                                                                "GetMatchState",
+                                                                "GetProtocolVersion",
+                                                                "JoinMatch",
+                                                                "PlayMove"
+                                                            ]
+                                          },
+                                          {
+                                              "nombre":  "Tienda",
+                                              "modificado":  "2026-11-09T21:36:35",
+                                              "creado":  "2026-11-03T04:41:40",
+                                              "lenguaje":  "CS",
+                                              "endpointCount":  11,
+                                              "endpoints":  [
+                                                                "BuscarRival",
+                                                                "ComprarHeroe",
+                                                                "DesbloquearNodo",
+                                                                "PublicarInventario",
+                                                                "ReclamarBonusBienvenida",
+                                                                "RepetirCombate",
+                                                                "ResolverCombate",
+                                                                "ResolverCombateProgresion",
+                                                                "ResolverCombatePvp",
+                                                                "VistaEvento",
+                                                                "VistaTemporada"
+                                                            ]
+                                          }
+                                      ],
+                          "indices":  [
+                                          {
+                                              "id":  "nivel_1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "default",
+                                              "campos":  "nivel asc=True"
+                                          },
+                                          {
+                                              "id":  "trofeos_-1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "default",
+                                              "campos":  "trofeos asc=False"
+                                          },
+                                          {
+                                              "id":  "nivel_1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "public",
+                                              "campos":  "nivel asc=True"
+                                          },
+                                          {
+                                              "id":  "trofeos_-1",
+                                              "estado":  "READY",
+                                              "entidad":  "player",
+                                              "clase":  "public",
+                                              "campos":  "trofeos asc=False"
+                                          }
+                                      ],
+                          "leaderboards":  [
+                                               {
+                                                   "id":  "987654321",
+                                                   "nombre":  "Clasificatoria"
+                                               },
+                                               {
+                                                   "id":  "trofeos_dvsc",
+                                                   "nombre":  "Trofeos del curso"
+                                               }
+                                           ],
+                          "politicaProyecto":  [
+                                                   {
+                                                       "sid":  "DenyPlayerWriteLeaderboards",
+                                                       "efecto":  "Deny",
+                                                       "principal":  "Player",
+                                                       "acciones":  "Write",
+                                                       "recurso":  "urn:ugs:leaderboards:/**"
+                                                   }
+                                               ],
+                          "politicaJugador":  [
+
+                                              ],
+                          "remoteConfig":  [
+
+                                           ],
+                          "remoteConfigEntradas":  [
+
+                                                   ],
+                          "errores":  [
+                                          "Remote Config no se pudo exportar (401: el CLI de Hub no tiene permiso de Remote Config Admin); las llaves se toman del codigo."
+                                      ]
+                      }
+                  ],
+    "comparacion":  [
+                        {
+                            "modulo":  "QuizzerMatch",
+                            "estado":  "deriva",
+                            "modificadoDev":  "2026-12-01T04:47:04",
+                            "modificadoProd":  "2026-11-05T23:05:05",
+                            "endpointsDev":  8,
+                            "endpointsProd":  5,
+                            "faltanEnProduccion":  "CancelQuickMatch, GetActiveMatch, QuickMatch",
+                            "soloEnProduccion":  ""
+                        },
+                        {
+                            "modulo":  "Tienda",
+                            "estado":  "deriva",
+                            "modificadoDev":  "2026-12-06T22:19:02",
+                            "modificadoProd":  "2026-11-09T21:36:35",
+                            "endpointsDev":  14,
+                            "endpointsProd":  11,
+                            "faltanEnProduccion":  "EstadoInicial, ForzarErrorPrueba, HoraDelServidor",
+                            "soloEnProduccion":  ""
+                        }
+                    ],
+    "llavesCloudSave":  [
+                            {
+                                "clase":  "protected",
+                                "llave":  "saldos",
+                                "uso":  "monedas del jugador"
+                            },
+                            {
+                                "clase":  "protected",
+                                "llave":  "inventario",
+                                "uso":  "heroes y objetos"
+                            },
+                            {
+                                "clase":  "protected",
+                                "llave":  "operaciones",
+                                "uso":  "idempotencia (ultimos 20)"
+                            },
+                            {
+                                "clase":  "protected",
+                                "llave":  "progreso",
+                                "uso":  "trofeos y desbloqueos"
+                            },
+                            {
+                                "clase":  "protected",
+                                "llave":  "perfil",
+                                "uso":  "nivel y experiencia"
+                            },
+                            {
+                                "clase":  "protected",
+                                "llave":  "ultimo_combate",
+                                "uso":  "recibo del combate"
+                            },
+                            {
+                                "clase":  "protected",
+                                "llave":  "control_estado",
+                                "uso":  "version del inicializador"
+                            },
+                            {
+                                "clase":  "public",
+                                "llave":  "defensa",
+                                "uso":  "defensa PvP visible"
+                            },
+                            {
+                                "clase":  "public",
+                                "llave":  "nivel",
+                                "uso":  "indice de emparejamiento"
+                            },
+                            {
+                                "clase":  "default",
+                                "llave":  "trofeos",
+                                "uso":  "indice del ranking"
+                            }
+                        ],
+    "llavesRemoteConfig":  [
+                               "tabla_heroes",
+                               "rivales_npc",
+                               "progresion",
+                               "campana_evento",
+                               "bienvenida",
+                               "temporada"
+                           ]
+}

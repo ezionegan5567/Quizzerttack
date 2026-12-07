@@ -22,6 +22,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace QuizzerAttack.Partida
@@ -299,6 +300,26 @@ namespace QuizzerAttack.Partida
         {
             if (Time.unscaledTime < mensajeHasta && mensaje.Length > 0)
                 GUI.Box(new Rect(Screen.width - 430, 10, 420, 70), mensaje);
+
+            if (vista != null && vista.Estado == EstadoPartidaValores.Terminada)
+            {
+                Rect finRect = new Rect(Screen.width / 2f - 220, 90, 440, 130);
+                GUILayout.BeginArea(finRect, GUI.skin.box);
+                GUILayout.Label(EscenaLogica.TextoTurno(vista));
+                GUILayout.Space(8);
+                if (GUILayout.Button("Buscar otra partida online", GUILayout.Height(34)))
+                {
+                    servicio.Olvidar();
+                    PanelPartidaOnline.PrepararEntradaDesdeMenu();
+                    SceneManager.LoadScene("campodebatallaonline");
+                }
+                if (GUILayout.Button("Volver al menú principal", GUILayout.Height(30)))
+                {
+                    servicio.Olvidar();
+                    SceneManager.LoadScene("OpeningMainScene");
+                }
+                GUILayout.EndArea();
+            }
 
             if (vista == null || vista.Pregunta == null) return;
 

@@ -24,6 +24,21 @@ public class GestorTurnos : MonoBehaviour
     public string faccionP1 = "F1";
     public string faccionP2 = "F2";
 
+    [Header("IA Offline (Player 2)")]
+    public bool iaControlaPlayer2 = true;
+
+    IAJugador2 ia;
+
+    public bool EsControladoPorIA(int jugador)
+    {
+        return !QuizzerAttack.Partida.ModoOnline.Activo && iaControlaPlayer2 && jugador == 2;
+    }
+
+    public bool EsTurnoIA()
+    {
+        return !juegoTerminado && !esperandoMoneda && fase >= 1 && fase <= 4 && EsControladoPorIA(turnoActual);
+    }
+
     public bool PuedeUsarCarta(int dueno, string facc)
     {
         string propia = (dueno == 1) ? faccionP1 : faccionP2;
@@ -50,7 +65,13 @@ public class GestorTurnos : MonoBehaviour
         if (temporizador == null)
             temporizador = Object.FindFirstObjectByType<Temporizador>();
         if (temporizador != null) temporizador.PausarTemporizador();
+        SincronizarManosDesdeMazo();
         AsignarDuenos();
+        if (iaControlaPlayer2 && !QuizzerAttack.Partida.ModoOnline.Activo)
+        {
+            ia = GetComponent<IAJugador2>();
+            if (ia == null) ia = gameObject.AddComponent<IAJugador2>();
+        }
         SetCartas(cartasPlayer1, false);
         SetCartas(cartasPlayer2, false);
         ApagarTodasLasCartas();
@@ -58,9 +79,28 @@ public class GestorTurnos : MonoBehaviour
 
         if (botonPasarTurno != null)
         {
+            botonPasarTurno.onClick.RemoveListener(PasarTurno);
             botonPasarTurno.onClick.AddListener(PasarTurno);
             botonPasarTurno.interactable = false;
         }
+    }
+
+    void SincronizarManosDesdeMazo()
+    {
+        MazoFaccion mazo = Object.FindFirstObjectByType<MazoFaccion>();
+        if (mazo == null) return;
+        if (TieneNulos(cartasPlayer1) && mazo.cartasP1 != null && mazo.cartasP1.Length > 0)
+            cartasPlayer1 = mazo.cartasP1;
+        if (TieneNulos(cartasPlayer2) && mazo.cartasP2 != null && mazo.cartasP2.Length > 0)
+            cartasPlayer2 = mazo.cartasP2;
+    }
+
+    static bool TieneNulos(GameObject[] arr)
+    {
+        if (arr == null || arr.Length == 0) return true;
+        foreach (GameObject go in arr)
+            if (go == null) return true;
+        return false;
     }
 
     int SegundoJugador() { return jugadorInicial == 1 ? 2 : 1; }
@@ -137,25 +177,35 @@ public class GestorTurnos : MonoBehaviour
         if (fase == 1 || fase == 2)
         {
             bool tocaP1 = (turnoActual == 1);
-            SetCartas(cartasPlayer1, tocaP1);
-            SetCartas(cartasPlayer2, !tocaP1);
-            // Respaldo: toda carta de la escena responde a su dueño en su turno
+            SetCartas(cartasPlayer1, tocaP1 && !EsControladoPorIA(1));
+            SetCartas(cartasPlayer2, !tocaP1 && !EsControladoPorIA(2));
+            // Respaldo: toda carta de la escena responde a su dueño en su turno (salvo que sea IA)
             CartaSeleccion[] escena = Object.FindObjectsByType<CartaSeleccion>(FindObjectsSortMode.None);
             foreach (CartaSeleccion s in escena)
             {
                 if (s == null) continue;
                 Button b = s.GetComponent<Button>();
                 if (b == null) continue;
-                if (s.EstaUsada()) { b.interactable = false; continue; }
+                if (s.EstaUsada() || EsControladoPorIA(s.jugadorDueno)) { b.interactable = false; continue; }
                 b.interactable = (s.jugadorDueno == turnoActual);
                 if (b.interactable) s.RefrescarVisual();
             }
             Debug.Log($"MostrarTurno fase {fase} turno P{jugador}: P1array={cartasPlayer1?.Length} P2array={cartasPlayer2?.Length}");
         }
 
+        if (botonPasarTurno != null)
+            botonPasarTurno.interactable = !EsTurnoIA();
+
         if (textoTurno != null)
         {
-            if (fase == 1)
+            if (EsTurnoIA())
+            {
+                if (fase == 1 || fase == 2)
+                    textoTurno.text = $"Fase {fase}: IA (Player 2) colocando cartas...";
+                else if (fase == 3 || fase == 4)
+                    textoTurno.text = $"Fase {fase}: IA (Player 2) eligiendo habilidades...";
+            }
+            else if (fase == 1)
                 textoTurno.text = $"Fase 1: Player {turnoActual} coloca - elige tu carta";
             else if (fase == 2)
                 textoTurno.text = $"Fase 2: Player {turnoActual} coloca - elige tu carta";
@@ -163,6 +213,20 @@ public class GestorTurnos : MonoBehaviour
                 textoTurno.text = $"Fase 3: Player {turnoActual} - elige habilidad";
             else if (fase == 4)
                 textoTurno.text = $"Fase 4: Player {turnoActual} - elige habilidad";
+        }
+
+        if (EsTurnoIA())
+        {
+            if (ia == null && iaControlaPlayer2 && !QuizzerAttack.Partida.ModoOnline.Activo)
+            {
+                ia = GetComponent<IAJugador2>();
+                if (ia == null) ia = gameObject.AddComponent<IAJugador2>();
+            }
+            if (ia != null) ia.NotificarTurno();
+        }
+        else if (ia != null)
+        {
+            ia.Detener();
         }
 
         Debug.Log("Ahora es turno del Player " + jugador);
@@ -240,7 +304,9 @@ public class GestorTurnos : MonoBehaviour
 
     void IniciarPelea()
     {
+        if (ia != null) ia.Detener();
         fase = 5;
+        if (botonPasarTurno != null) botonPasarTurno.interactable = true;
         if (textoTurno != null) textoTurno.text = "Fase 5: ¡PELEA AUTOMÁTICA!";
         if (temporizador != null) temporizador.PausarTemporizador();
         Debug.Log("Fase 5: pelea automática con habilidades preparadas.");
@@ -331,8 +397,14 @@ public class GestorTurnos : MonoBehaviour
 
     // ONLINE: reinicia la partida limpia para combatir contra un escuadrón
     // cargado de la nube (lo usa PanelRegistros en Scripts/Online).
+    void OnDisable()
+    {
+        if (ia != null) ia.Detener();
+    }
+
     public void ReiniciarContraRegistro()
     {
+        if (ia != null) ia.Detener();
         Debug.Log("Reinicio para combatir contra escuadrón guardado.");
         Peleador.LimpiarEstaticos();
         Peleador[] todos = Object.FindObjectsByType<Peleador>(FindObjectsSortMode.None);
@@ -350,6 +422,7 @@ public class GestorTurnos : MonoBehaviour
 
     void TerminarJuego(string mensaje)
     {
+        if (ia != null) ia.Detener();
         juegoTerminado = true;
         fase = 5;
         if (textoTurno != null) textoTurno.text = mensaje;

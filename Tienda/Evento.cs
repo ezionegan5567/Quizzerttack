@@ -98,6 +98,8 @@ namespace Tienda
         public string Moneda { get; set; } = "ORO";
         public int Cantidad { get; set; }
         public int Saldo { get; set; }
+        public bool Repetida { get; set; }
+        public bool Conflicto { get; set; }
         public string Mensaje { get; set; } = "";
     }
 
@@ -112,6 +114,8 @@ namespace Tienda
         public double Descuento { get; set; }
         public bool DescuentoAplicado { get; set; }
         public int Saldo { get; set; }
+        public bool Repetida { get; set; }
+        public bool Conflicto { get; set; }
         public string Mensaje { get; set; } = "";
     }
 

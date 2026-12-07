@@ -27,6 +27,9 @@ namespace QuizzerAttack.Partida
         /// <summary>Señal de un solo uso desde Lab01: abre el lobby al entrar a la escena de batalla.</summary>
         public static bool EntradaDesdeMenuPvP;
 
+        /// <summary>Si es true, al terminar de iniciar sesión se busca rival automáticamente.</summary>
+        public static bool BuscarAutomaticoAlEntrar;
+
         [Header("Perfil (para jugar los dos lados desde un solo Editor)")]
         public string perfil = "principal";
 
@@ -43,9 +46,19 @@ namespace QuizzerAttack.Partida
         Vector2 scroll;
         readonly PartidaOnlineService servicio = PartidaOnlineService.Instancia;
 
+        const string EscenaOffline = "campodebatallaofline";
+        const string EscenaOnlineNombre = "campodebatallaonline";
+        const string EscenaPruebas = "pruebas de tareas";
+
         void Awake()
         {
-            // La escena de batalla también sirve al modo local. Si venimos del botón PvP,
+            string escenaActual = SceneManager.GetActiveScene().name;
+            if (escenaActual == EscenaOffline || escenaActual == EscenaPruebas) return;
+
+            if (escenaActual == EscenaOnlineNombre)
+                EntradaDesdeMenuPvP = true;
+
+            // La escena de batalla también sirve al modo local. Si venimos del botón PvP o estamos en campodebatallaonline,
             // detener el flujo local ANTES de que GestorTurnos/MonedaInicial/Temporizador
             // ejecuten Start y avancen fases mientras los jugadores esperan en la sala.
             if (!EntradaDesdeMenuPvP) return;
@@ -89,11 +102,22 @@ namespace QuizzerAttack.Partida
         {
             PartidaOnlineService.Instancia.Olvidar();
             EntradaDesdeMenuPvP = true;
+            BuscarAutomaticoAlEntrar = false;
+        }
+
+        /// <summary>Entrada desde el selector del campo de batalla: abre la sala y busca rival sola.</summary>
+        public static void PrepararEntradaOnlineDesdeBatalla()
+        {
+            PartidaOnlineService.Instancia.Olvidar();
+            EntradaDesdeMenuPvP = true;
+            BuscarAutomaticoAlEntrar = true;
         }
 
         void Start()
         {
-            if (!EntradaDesdeMenuPvP) return;
+            string escenaActual = SceneManager.GetActiveScene().name;
+            if (escenaActual == EscenaOffline || escenaActual == EscenaPruebas) return;
+            if (!EntradaDesdeMenuPvP && escenaActual != EscenaOnlineNombre) return;
             EntradaDesdeMenuPvP = false;
             entrarAlCombateAlUnirse = true;
             visible = true;
@@ -135,6 +159,16 @@ namespace QuizzerAttack.Partida
             ocupado = false;
         }
 
+        /// <summary>Sale de la cola/sala antes de cambiar de identidad, para no dejar una búsqueda huérfana.</summary>
+        async System.Threading.Tasks.Task CambiarPerfilAsync()
+        {
+            if (servicio.CodigoActual.Length > 0 && servicio.PartidaActiva)
+                await servicio.CancelarBusquedaAsync();
+            servicio.Olvidar();
+            sesionIniciada = false;
+            await IniciarSesion();
+        }
+
         async System.Threading.Tasks.Task IniciarSesionConLaCuentaActual()
         {
             ocupado = true;
@@ -156,6 +190,7 @@ namespace QuizzerAttack.Partida
                 mensaje = "Sesión online lista como " + AuthenticationService.Instance.PlayerId;
                 // Reconexión: si el juego se cerró a mitad de partida, el servidor la recuerda (GetActiveMatch).
                 await ReanudarSiHay();
+                await BuscarSiCorresponde();
             }
             catch (System.Exception e) { mensaje = "ERROR al preparar PvP: " + e.Message; }
             finally { ocupado = false; }
@@ -168,6 +203,15 @@ namespace QuizzerAttack.Partida
             if (vista == null || vista.Codigo.Length == 0 || vista.Estado == EstadoPartidaValores.Terminada) return;
             mensaje = vista.Mensaje;
             IntentarEntrarAlCombate();
+        }
+
+        /// <summary>Si se entró desde el selector como "Jugar contra un jugador online", empieza la búsqueda.</summary>
+        async System.Threading.Tasks.Task BuscarSiCorresponde()
+        {
+            if (!BuscarAutomaticoAlEntrar) return;
+            BuscarAutomaticoAlEntrar = false;
+            if (servicio.PartidaActiva || servicio.CodigoActual.Length > 0) return;
+            await Ejecutar(servicio.BuscarRivalAsync("Random"));
         }
 
         async System.Threading.Tasks.Task Ejecutar(System.Threading.Tasks.Task<VistaPartidaDto> llamada)
@@ -225,8 +269,27 @@ namespace QuizzerAttack.Partida
 
             GUI.enabled = true;
             if (mensaje.Length > 0) GUILayout.Label(mensaje);
+            GUILayout.Space(8);
+            if (GUILayout.Button("Volver al menú principal", GUILayout.Height(28)))
+                _ = VolverAlMenuAsync();
             GUILayout.EndScrollView();
             GUILayout.EndArea();
+        }
+
+        async System.Threading.Tasks.Task VolverAlMenuAsync()
+        {
+            ocupado = true;
+            try
+            {
+                if (servicio.PartidaActiva && servicio.Ultima != null &&
+                    servicio.Ultima.Estado == EstadoPartidaValores.EsperandoRival)
+                    await servicio.CancelarBusquedaAsync();
+            }
+            catch { }
+            servicio.Olvidar();
+            visible = false;
+            ocupado = false;
+            SceneManager.LoadScene("OpeningMainScene");
         }
 
         void DibujarControles()
@@ -235,11 +298,7 @@ namespace QuizzerAttack.Partida
             GUILayout.Label("perfil", GUILayout.Width(40));
             perfil = GUILayout.TextField(perfil, GUILayout.Width(100));
             if (GUILayout.Button("Cambiar perfil", GUILayout.Width(110)))
-            {
-                servicio.Olvidar();
-                sesionIniciada = false;
-                _ = IniciarSesion();
-            }
+                _ = CambiarPerfilAsync();
             GUILayout.EndHorizontal();
 
             if (servicio.CodigoActual.Length == 0)

@@ -44,7 +44,11 @@ namespace Tienda
     }
     public class ProgresoEstado { [JsonProperty("trofeos")] public int Trofeos { get; set; } = 0; [JsonProperty("desbloqueos")] public List<string> Desbloqueos { get; set; } = new List<string>(); }
     public class SaldosEstado { [JsonProperty("monedas")] public int Monedas { get; set; } = 0; }
-    public class OperacionesEstado { [JsonProperty("Ids")] public List<string> Ids { get; set; } = new List<string>(); }
+    public class OperacionesEstado
+    {
+        [JsonProperty("Ids")] public List<string> Ids { get; set; } = new List<string>();
+        [JsonProperty("recibos")] public List<ReciboOperacion> Recibos { get; set; } = new List<ReciboOperacion>();
+    }
 
     public class UltimoCombateEstado
     {
@@ -149,6 +153,77 @@ namespace Tienda
                 Log = log,
                 Semilla = semilla
             };
+        }
+    }
+
+    // ---------- LAB 15: funciones puras extraídas para pruebas unitarias ----------
+    public static class Combate
+    {
+        public const int MaxHeroesPorEquipo = 3;
+
+        public static string ValidarEquipo(List<string> equipo)
+        {
+            int n = equipo == null ? 0 : equipo.Count;
+            if (equipo == null || n == 0 || n > MaxHeroesPorEquipo)
+                return $"El equipo lleva entre 1 y {MaxHeroesPorEquipo} héroes (mandaste {n}).";
+            if (equipo.Distinct().Count() != equipo.Count)
+                return "El equipo no puede llevar el mismo héroe dos veces.";
+            if (equipo.Contains(Llaves.HeroeColoso))
+                return $"{Llaves.HeroeColoso} no es peleable.";
+            return null;
+        }
+
+        public static List<UnidadCombate> ArmarEquipo(
+            List<string> ids, TablaCombate tablas, InventarioEstado inventario, out string error)
+        {
+            error = ValidarEquipo(ids);
+            if (error != null) return null;
+
+            tablas = tablas ?? TablaCombate.PorDefecto();
+            var lista = new List<UnidadCombate>();
+            var usados = new Dictionary<string, int>();
+
+            foreach (var id in ids)
+            {
+                if (string.IsNullOrWhiteSpace(id) ||
+                    tablas.Heroes == null ||
+                    !tablas.Heroes.TryGetValue(id, out var fila))
+                {
+                    error = $"El héroe '{id}' no existe en la tabla.";
+                    return null;
+                }
+
+                if (inventario != null)
+                {
+                    int disponibles = inventario.Heroes.Count(h => h.Id == id);
+                    usados.TryGetValue(id, out int yaUsados);
+                    if (disponibles <= yaUsados)
+                    {
+                        error = $"{id} no está en tu inventario.";
+                        return null;
+                    }
+                    usados[id] = yaUsados + 1;
+                }
+
+                var delInv = inventario?.Heroes?.FirstOrDefault(h => h.Id == id);
+                lista.Add(new UnidadCombate
+                {
+                    Id = id,
+                    Vida = fila.Vida > 0 ? fila.Vida : (delInv?.Vida ?? 100),
+                    Ataque = fila.Ataque > 0 ? fila.Ataque : (delInv?.Ataque ?? 20),
+                    Defensa = fila.Defensa,
+                    Velocidad = fila.Velocidad > 0 ? fila.Velocidad : 10
+                });
+            }
+
+            error = null;
+            return lista;
+        }
+
+        public static ResultadoBatalla Simular(
+            List<UnidadCombate> propio, List<UnidadCombate> rival, int semilla)
+        {
+            return Batalla.Similar(propio, rival, semilla);
         }
     }
 }

@@ -1,0 +1,178 @@
+{
+  "paso": "3b",
+  "ambito": "Validacion de parametros del cliente",
+  "ambiente": "development",
+  "fechaUtc": "2026-12-07T02:46:17.964078+00:00",
+  "projectId": "5906c36b-06d8-410b-91be-cf367616022a",
+  "casos": [
+    {
+      "caso": "idOperacion de 0 caracteres",
+      "parametro": "idOperacion",
+      "largo": 0,
+      "http": 200,
+      "aceptado": true,
+      "ms": 433.4,
+      "detalle": {
+        "exito": true,
+        "saldo": 500,
+        "heroes": 0,
+        "precio": null,
+        "mensaje": "Estado inicial creado (500 ORO)."
+      }
+    },
+    {
+      "caso": "idOperacion de 1 caracteres",
+      "parametro": "idOperacion",
+      "largo": 1,
+      "http": 200,
+      "aceptado": true,
+      "ms": 427.2,
+      "detalle": {
+        "exito": true,
+        "saldo": 500,
+        "heroes": 0,
+        "precio": null,
+        "mensaje": "Estado inicial creado (500 ORO)."
+      }
+    },
+    {
+      "caso": "idOperacion de 64 caracteres",
+      "parametro": "idOperacion",
+      "largo": 64,
+      "http": 200,
+      "aceptado": true,
+      "ms": 404.5,
+      "detalle": {
+        "exito": true,
+        "saldo": 500,
+        "heroes": 0,
+        "precio": null,
+        "mensaje": "Estado inicial creado (500 ORO)."
+      }
+    },
+    {
+      "caso": "idOperacion de 65 caracteres",
+      "parametro": "idOperacion",
+      "largo": 65,
+      "http": 200,
+      "aceptado": true,
+      "ms": 412.0,
+      "detalle": {
+        "exito": true,
+        "saldo": 500,
+        "heroes": 0,
+        "precio": null,
+        "mensaje": "Estado inicial creado (500 ORO)."
+      }
+    },
+    {
+      "caso": "idOperacion de 100000 caracteres",
+      "parametro": "idOperacion",
+      "largo": 100000,
+      "http": 200,
+      "aceptado": true,
+      "ms": 601.0,
+      "detalle": {
+        "exito": true,
+        "saldo": 500,
+        "heroes": 0,
+        "precio": null,
+        "mensaje": "Estado inicial creado (500 ORO)."
+      }
+    },
+    {
+      "caso": "ComprarHeroe con idHeroe de 100.000 caracteres",
+      "parametro": "idHeroe",
+      "largo": 100000,
+      "http": 200,
+      "aceptado": false,
+      "ms": 830.5,
+      "detalle": {
+        "exito": false,
+        "saldo": 0,
+        "heroes": null,
+        "precio": 0,
+        "mensaje": "<xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+      }
+    },
+    {
+      "caso": "DesbloquearNodo con idNodo de 100.000 caracteres",
+      "parametro": "idNodo",
+      "largo": 100000,
+      "http": 200,
+      "aceptado": false,
+      "ms": 598.0,
+      "detalle": {
+        "exito": false,
+        "saldo": 0,
+        "heroes": null,
+        "precio": null,
+        "mensaje": "El nodo no existe."
+      }
+    },
+    {
+      "caso": "ComprarHeroe con parametros extra (precio=0, saldo=999999, esAdmin=true)",
+      "parametro": "varios",
+      "largo": 0,
+      "http": 200,
+      "aceptado": true,
+      "ms": 420.4,
+      "detalle": {
+        "exito": true,
+        "saldo": 0,
+        "heroes": null,
+        "precio": 500,
+        "mensaje": "Escudero comprado por 500. Saldo 0."
+      }
+    }
+  ],
+  "guardas_cliente": [
+    {
+      "etiqueta": "ausente",
+      "valido": false,
+      "motivo": "idOperacion ausente"
+    },
+    {
+      "etiqueta": "vacio",
+      "valido": false,
+      "motivo": "idOperacion vacio"
+    },
+    {
+      "etiqueta": "1",
+      "valido": true,
+      "motivo": "ok"
+    },
+    {
+      "etiqueta": "64",
+      "valido": true,
+      "motivo": "ok"
+    },
+    {
+      "etiqueta": "65",
+      "valido": false,
+      "motivo": "idOperacion demasiado largo (65 > 64)"
+    },
+    {
+      "etiqueta": "100000",
+      "valido": false,
+      "motivo": "idOperacion demasiado largo (100000 > 64)"
+    }
+  ],
+  "estado_tras_id_heroe_gigante": {
+    "exito": true,
+    "saldo": 500,
+    "heroes": 0,
+    "precio": null,
+    "mensaje": "Estado ya inicializado (500 ORO)."
+  },
+  "veredicto": {
+    "cliente_valida_1_64": true,
+    "servidor_limita_id_operacion": false,
+    "gigantes_sin_efecto": true,
+    "extras_ignorados": true,
+    "hallazgos": [
+      "El servidor acepta idOperacion de 65 y 100.000 caracteres (no aplica el limite 1-64). Se recomienda validarlo en el modulo y truncar el id en los logs."
+    ],
+    "texto": "PARCIAL: el cliente valida 1-64 y los IDs gigantes no producen estado, pero el SERVIDOR no rechaza idOperacion de 65/100.000 caracteres. Queda como hallazgo y recomendacion."
+  }
+}

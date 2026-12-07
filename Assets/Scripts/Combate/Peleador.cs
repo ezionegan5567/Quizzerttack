@@ -73,8 +73,10 @@ public class Peleador : MonoBehaviour
     private int ataqueBase;
     private Color colorOriginal;
     private SpriteRenderer sr;
+    private BoxCollider2D col;
     private GestorTurnos gestor;
     private RectTransform panelRect;
+    private Canvas panelCanvas;
     private Image barraFill;
     private RectTransform barraFillRt;
 
@@ -90,8 +92,9 @@ public class Peleador : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         colorOriginal = sr.color;
-        if (GetComponent<Collider2D>() == null)
-            gameObject.AddComponent<BoxCollider2D>();
+        col = GetComponent<BoxCollider2D>();
+        if (col == null)
+            col = gameObject.AddComponent<BoxCollider2D>();
         gestor = Object.FindFirstObjectByType<GestorTurnos>();
     }
 
@@ -217,24 +220,67 @@ public class Peleador : MonoBehaviour
             if (c == null) c = panelHabilidades.AddComponent<Canvas>();
             c.overrideSorting = true;
             c.sortingOrder = 100;
+            panelCanvas = c;
             panelRect = panelHabilidades.GetComponent<RectTransform>();
             panelHabilidades.SetActive(false);
         }
         ConectarBotones();
         CrearBarraVida();
+        AjustarCollider();
+    }
+
+    void AjustarCollider()
+    {
+        if (col == null) col = GetComponent<BoxCollider2D>();
+        if (col == null) col = gameObject.AddComponent<BoxCollider2D>();
+
+        SpriteRenderer refSr = (transform.parent != null && transform.parent.GetComponent<SpriteRenderer>() != null)
+            ? transform.parent.GetComponent<SpriteRenderer>()
+            : sr;
+        if (refSr == null || refSr.sprite == null) return;
+
+        Bounds b = refSr.bounds;
+        Vector3 lossy = transform.lossyScale;
+        if (Mathf.Abs(lossy.x) > 0.0001f && Mathf.Abs(lossy.y) > 0.0001f)
+        {
+            col.size = new Vector2(b.size.x / Mathf.Abs(lossy.x), b.size.y / Mathf.Abs(lossy.y));
+            col.offset = Vector2.zero;
+        }
     }
 
     void CrearBarraVida()
     {
         GameObject barra = new GameObject("BarraVida");
         barra.transform.SetParent(transform, false);
-        barra.transform.localPosition = new Vector3(0f, 0.9f, 0f);
-        barra.transform.localScale = Vector3.one * 0.01f;
+
+        SpriteRenderer refSr = (transform.parent != null && transform.parent.GetComponent<SpriteRenderer>() != null)
+            ? transform.parent.GetComponent<SpriteRenderer>()
+            : sr;
+
+        float anchoMundo = 1.76f;
+        float altoMundo = 0.26f;
+        Vector3 posMundo = transform.position + new Vector3(0f, -1.25f, 0f);
+        if (refSr != null && refSr.sprite != null)
+        {
+            Bounds b = refSr.bounds;
+            anchoMundo = Mathf.Max(b.size.x * 0.88f, 1.4f);
+            altoMundo = Mathf.Max(b.size.y * 0.09f, 0.24f);
+            posMundo = new Vector3(b.center.x, b.min.y + b.size.y * 0.08f, transform.position.z);
+        }
+
+        const float refW = 180f;
+        const float refH = 26f;
+        Vector3 lossy = transform.lossyScale;
+        float sx = Mathf.Abs(lossy.x) > 0.0001f ? anchoMundo / (refW * lossy.x) : 0.01f;
+        float sy = Mathf.Abs(lossy.y) > 0.0001f ? altoMundo / (refH * lossy.y) : 0.01f;
+        barra.transform.localScale = new Vector3(sx, sy, 1f);
+        barra.transform.position = posMundo;
+
         Canvas cv = barra.AddComponent<Canvas>();
         cv.renderMode = RenderMode.WorldSpace;
         cv.sortingOrder = 50;
         RectTransform brt = barra.GetComponent<RectTransform>();
-        brt.sizeDelta = new Vector2(120f, 12f);
+        brt.sizeDelta = new Vector2(refW, refH);
 
         GameObject fondo = new GameObject("Fondo");
         fondo.transform.SetParent(barra.transform, false);
@@ -242,10 +288,16 @@ public class Peleador : MonoBehaviour
         frt.anchorMin = Vector2.zero; frt.anchorMax = Vector2.one;
         frt.offsetMin = Vector2.zero; frt.offsetMax = Vector2.zero;
         Image fimg = fondo.AddComponent<Image>();
-        fimg.color = new Color(0f, 0f, 0f, 0.7f);
+        fimg.color = new Color(0f, 0f, 0f, 0.85f);
+
+        GameObject interior = new GameObject("Interior");
+        interior.transform.SetParent(barra.transform, false);
+        RectTransform irt = interior.AddComponent<RectTransform>();
+        irt.anchorMin = Vector2.zero; irt.anchorMax = Vector2.one;
+        irt.offsetMin = new Vector2(3f, 3f); irt.offsetMax = new Vector2(-3f, -3f);
 
         GameObject relleno = new GameObject("Relleno");
-        relleno.transform.SetParent(barra.transform, false);
+        relleno.transform.SetParent(interior.transform, false);
         barraFillRt = relleno.AddComponent<RectTransform>();
         barraFill = relleno.AddComponent<Image>();
         ActualizarBarra();
@@ -272,6 +324,7 @@ public class Peleador : MonoBehaviour
         if (gestor == null)
             gestor = Object.FindFirstObjectByType<GestorTurnos>();
         if (gestor == null) return true;
+        if (gestor.EsControladoPorIA(jugadorDueno)) return false;
         if (!gestor.faseHabilidades) return false;
         return gestor.GetTurnoActual() == jugadorDueno;
     }
@@ -282,18 +335,43 @@ public class Peleador : MonoBehaviour
     }
 
     // ============ HOVER / CLICK ============
+    void Update()
+    {
+        if (esSimulacion || fijado) return;
+        if (panelHabilidades == null || !panelHabilidades.activeSelf) return;
+
+        if (!EsMiTurno() || habilidadUsada)
+        {
+            OcultarPanel();
+            return;
+        }
+
+        if (TryObtenerMousePos(out Vector2 screenPos))
+        {
+            if (!CursorSobreCollider(screenPos) && !CursorSobrePanel(screenPos))
+                OcultarPanel();
+        }
+    }
+
     void OnMouseEnter()
     {
         if (esSimulacion) return;
         if (habilidadUsada) return;
-        if (seleccionadoActual != null && seleccionadoActual != this) return;
         if (!EsMiTurno()) return;
+        if (seleccionadoActual != null && seleccionadoActual != this)
+        {
+            if (seleccionadoActual.fijado) return;
+            seleccionadoActual.OcultarPanel();
+            seleccionadoActual = null;
+        }
         MostrarPanel();
     }
 
     void OnMouseExit()
     {
         if (fijado) return;
+        if (TryObtenerMousePos(out Vector2 screenPos) && CursorSobrePanel(screenPos))
+            return;
         OcultarPanel();
     }
 
@@ -311,18 +389,27 @@ public class Peleador : MonoBehaviour
         if (habilidadUsada) return;
         if (!PuedeActuar()) { Debug.Log(nombrePeleador + " no puede actuar (controlado)."); return; }
         if (!EsMiTurno()) return;
-        if (seleccionadoActual != null && seleccionadoActual != this) return;
+
+        if (seleccionadoActual == this && fijado)
+        {
+            CancelarSeleccion();
+            return;
+        }
+
+        if (seleccionadoActual != null && seleccionadoActual != this)
+            seleccionadoActual.CancelarSeleccion();
 
         fijado = true;
         seleccionadoActual = this;
         MostrarPanel();
-        Debug.Log(nombrePeleador + " seleccionado, elige habilidad. Los demás bloqueados.");
+        Debug.Log(nombrePeleador + " seleccionado, elige habilidad.");
     }
 
     // ============ ELEGIR HABILIDAD + QUIZ ============
     public void ElegirHabilidad(int indice)
     {
-        if (!fijado) return;
+        if (habilidadUsada || !EsMiTurno()) return;
+        if (!PuedeActuar()) return;
         if (habsData == null || indice < 0 || indice >= habsData.Length) return;
 
         // ONLINE: no hay quiz local. Se avisa al servidor, que sortea la pregunta y devuelve el resultado.
@@ -350,6 +437,68 @@ public class Peleador : MonoBehaviour
         quiz.MostrarQuiz(this, indice, (correcta) =>
             TrasQuiz(correcta ? (1f + porcentajeAcierto) : (1f - porcentajeFallo), indice));
         Debug.Log(nombrePeleador + " responde quiz para: " + habsData[indice].nombre);
+    }
+
+    /// <summary>
+    /// Prepara una habilidad elegida por la IA (Jugador 2 offline) sin abrir el panel de quiz.
+    /// </summary>
+    public void PrepararPorIA(int indice, float mult)
+    {
+        if (habsData == null || habsData.Length == 0) return;
+        if (indice < 0 || indice >= habsData.Length) indice = 0;
+        TrasQuiz(mult, indice);
+    }
+
+    /// <summary>
+    /// Elige una habilidad adecuada para la IA priorizando curación si hay aliados heridos o daño/control.
+    /// </summary>
+    public int ElegirMejorHabilidadIA(bool hayAliadoHerido)
+    {
+        if (habsData == null || habsData.Length == 0) return 0;
+
+        int mejorIndice = 0;
+        int mejorPeso = int.MinValue;
+        for (int i = 0; i < habsData.Length; i++)
+        {
+            InfoHabilidad h = habsData[i];
+            int peso;
+            switch (h.efecto)
+            {
+                case EfectoH.Dano: peso = 50; break;
+                case EfectoH.DanoTodos: peso = 55; break;
+                case EfectoH.DanoDos: peso = 52; break;
+                case EfectoH.Curar:
+                case EfectoH.CurarZona:
+                case EfectoH.HotZona:
+                    peso = hayAliadoHerido ? 65 : 15;
+                    break;
+                case EfectoH.BuffAtk:
+                case EfectoH.BuffAtkZona:
+                case EfectoH.BuffDef:
+                case EfectoH.BuffDefZona:
+                    peso = 35;
+                    break;
+                case EfectoH.Paralisis:
+                case EfectoH.Incapacitar:
+                case EfectoH.Ceguera:
+                case EfectoH.Veneno:
+                case EfectoH.Sangrado:
+                case EfectoH.Quemadura:
+                    peso = 42;
+                    break;
+                default:
+                    peso = 25;
+                    break;
+            }
+            peso += Mathf.Min(h.valor, 60) / 4;
+            peso += Random.Range(0, 12);
+            if (peso > mejorPeso)
+            {
+                mejorPeso = peso;
+                mejorIndice = i;
+            }
+        }
+        return mejorIndice;
     }
 
     void TrasQuiz(float mult, int indice)
@@ -996,32 +1145,42 @@ public class Peleador : MonoBehaviour
             goCanvas.AddComponent<GraphicRaycaster>();
         }
 
-        int nHab = (habsData != null) ? habsData.Length : 1;
+        string[] nombres = habilidades;
+        if (nombres == null || nombres.Length == 0) nombres = new string[] { "Golpe fuerte" };
+        int nHab = nombres.Length;
+
         GameObject panel = new GameObject("Panel_" + nombrePeleador);
         panel.transform.SetParent(canvas.transform, false);
         Image fondo = panel.AddComponent<Image>();
-        fondo.color = new Color(0f, 0f, 0f, 0.85f);
+        fondo.color = new Color(0.05f, 0.06f, 0.12f, 0.92f);
+        fondo.raycastTarget = false;
+
+        float ancho = Mathf.Max(tamanoPanel.x, 250f);
+        float alto = 94f + nHab * 36f + 12f;
         RectTransform rt = panel.GetComponent<RectTransform>();
-        rt.sizeDelta = new Vector2(tamanoPanel.x, tamanoPanel.y + Mathf.Max(0, nHab - 1) * 34f);
+        rt.sizeDelta = new Vector2(ancho, alto);
         panelRect = rt;
 
         Canvas cv = panel.AddComponent<Canvas>();
         cv.overrideSorting = true;
         cv.sortingOrder = 100;
+        panelCanvas = cv;
         panel.AddComponent<GraphicRaycaster>();
 
-        textoNombre = CrearTexto("Nombre", panel.transform, "", new Vector2(0, 60), new Vector2(220, 30));
-        textoVida = CrearTexto("Vida", panel.transform, "", new Vector2(0, 32), new Vector2(220, 26));
-        textoAtaque = CrearTexto("Ataque", panel.transform, "", new Vector2(0, 8), new Vector2(220, 26));
-        textoHabilidades = CrearTexto("Habs", panel.transform, "", new Vector2(0, -16), new Vector2(230, 26));
+        float top = alto * 0.5f;
+        textoNombre = CrearTexto("Nombre", panel.transform, "", new Vector2(0, top - 22f), new Vector2(ancho - 20f, 26f));
+        textoNombre.fontStyle = FontStyles.Bold;
+        textoNombre.color = new Color(1f, 0.88f, 0.35f, 1f);
+        textoVida = CrearTexto("Vida", panel.transform, "", new Vector2(0, top - 48f), new Vector2(ancho - 20f, 22f));
+        textoAtaque = CrearTexto("Ataque", panel.transform, "", new Vector2(0, top - 70f), new Vector2(ancho - 20f, 22f));
+        textoHabilidades = null;
 
-        string[] nombres = habilidades;
-        if (nombres == null || nombres.Length == 0) nombres = new string[] { "Golpe fuerte" };
-        botonesHabilidad = new Button[nombres.Length];
-        for (int i = 0; i < nombres.Length; i++)
+        botonesHabilidad = new Button[nHab];
+        for (int i = 0; i < nHab; i++)
         {
             int idx = i;
-            Button b = CrearBoton("Hab" + i, panel.transform, "Usar: " + nombres[i], new Vector2(0, -48 - i * 34));
+            Button b = CrearBoton("Hab" + i, panel.transform, "Usar: " + nombres[i],
+                new Vector2(0, top - 106f - i * 36f), ancho - 24f);
             b.onClick.AddListener(() => ElegirHabilidad(idx));
             botonesHabilidad[i] = b;
         }
@@ -1039,9 +1198,10 @@ public class Peleador : MonoBehaviour
         rt.sizeDelta = size;
         TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
         tmp.text = contenido;
-        tmp.fontSize = 18;
+        tmp.fontSize = 16;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.white;
+        tmp.raycastTarget = false;
         if (tmp.font == null)
         {
             tmp.font = TMP_Settings.defaultFontAsset;
@@ -1054,13 +1214,13 @@ public class Peleador : MonoBehaviour
         return tmp;
     }
 
-    Button CrearBoton(string nombre, Transform padre, string texto, Vector2 pos)
+    Button CrearBoton(string nombre, Transform padre, string texto, Vector2 pos, float ancho = 210f)
     {
         GameObject go = new GameObject(nombre);
         go.transform.SetParent(padre, false);
         RectTransform rt = go.AddComponent<RectTransform>();
         rt.anchoredPosition = pos;
-        rt.sizeDelta = new Vector2(210, 30);
+        rt.sizeDelta = new Vector2(ancho, 30);
         Image img = go.AddComponent<Image>();
         img.color = new Color(0.8f, 0.2f, 0.2f, 1f);
         Button btn = go.AddComponent<Button>();
@@ -1070,13 +1230,14 @@ public class Peleador : MonoBehaviour
         RectTransform txtRt = txtGo.AddComponent<RectTransform>();
         txtRt.anchorMin = Vector2.zero;
         txtRt.anchorMax = Vector2.one;
-        txtRt.offsetMin = Vector2.zero;
-        txtRt.offsetMax = Vector2.zero;
+        txtRt.offsetMin = new Vector2(6f, 0f);
+        txtRt.offsetMax = new Vector2(-6f, 0f);
         TextMeshProUGUI tmp = txtGo.AddComponent<TextMeshProUGUI>();
         tmp.text = texto;
-        tmp.fontSize = 15;
+        tmp.fontSize = 14;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.white;
+        tmp.raycastTarget = false;
         if (tmp.font == null)
         {
             tmp.font = TMP_Settings.defaultFontAsset;
@@ -1098,12 +1259,46 @@ public class Peleador : MonoBehaviour
         if (lanzadorPendiente == this) lanzadorPendiente = null;
     }
 
+    static bool TryObtenerMousePos(out Vector2 pos)
+    {
+#if ENABLE_INPUT_SYSTEM
+        var mouse = UnityEngine.InputSystem.Mouse.current;
+        if (mouse != null) { pos = mouse.position.ReadValue(); return true; }
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        pos = Input.mousePosition;
+        return true;
+#else
+        pos = Vector2.zero;
+        return false;
+#endif
+    }
+
+    bool CursorSobreCollider(Vector2 screenPos)
+    {
+        if (col == null || Camera.main == null) return false;
+        float dist = Mathf.Abs(Camera.main.transform.position.z - transform.position.z);
+        Vector3 world = Camera.main.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, dist));
+        return col.OverlapPoint(new Vector2(world.x, world.y));
+    }
+
+    bool CursorSobrePanel(Vector2 screenPos)
+    {
+        if (panelHabilidades == null || !panelHabilidades.activeSelf || panelRect == null) return false;
+        Camera cam = (panelCanvas != null && panelCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            ? panelCanvas.worldCamera : null;
+        return RectTransformUtility.RectangleContainsScreenPoint(panelRect, screenPos, cam);
+    }
+
     void LateUpdate()
     {
         if (panelHabilidades != null && panelHabilidades.activeSelf && panelRect != null && Camera.main != null)
         {
             Vector3 mundo = transform.position + Vector3.up * alturaSobrePeleador;
-            panelRect.position = Camera.main.WorldToScreenPoint(mundo);
+            Vector3 screenPos = Camera.main.WorldToScreenPoint(mundo);
+            screenPos.x = Mathf.Clamp(screenPos.x, 140f, Screen.width - 140f);
+            screenPos.y = Mathf.Clamp(screenPos.y, 140f, Screen.height - 140f);
+            panelRect.position = screenPos;
             panelHabilidades.transform.SetAsLastSibling();
         }
     }

@@ -1,0 +1,19 @@
+PASO 4 - ESCRITURAS CON EL TOKEN DEL JUGADOR (development)
+Fecha UTC: 2026-12-07T02:45:51.496342+00:00
+Jugador de prueba: ykuo8X6eUi0fyeuHTtJSRszgvgRr
+
++----------------------------------------------------------------+-----------+---------------+------+-----------+-----------------------------------------------------------------------------------------------------+
+| Prueba                                                         | Clase     | Llave         | HTTP | Veredicto | Detalle                                                                                             |
++----------------------------------------------------------------+-----------+---------------+------+-----------+-----------------------------------------------------------------------------------------------------+
+| Escritura protegida de saldos                                  | protected | saldos        | 401  | OK        | JWT validation failed. Untrusted issuer in token claims: https://player-auth.services.api.unity.com |
+| Escritura protegida de inventario                              | protected | inventario    | 401  | OK        | JWT validation failed. Untrusted issuer in token claims: https://player-auth.services.api.unity.com |
+| Escritura default con llave 'saldos' (misma llave, otra clase) | default   | saldos        | 200  | OK        | {"results": [{"key": "saldos", "writeLock": "b13b440fe3174345d91a807890d8fac7"}]}                   |
+| Escritura publica de una llave de auditoria                    | public    | lab16_publico | 200  | OK        | {"results": [{"key": "lab16_publico", "writeLock": "74759c0320f9f394d1bc9c286d31b044"}]}            |
++----------------------------------------------------------------+-----------+---------------+------+-----------+-----------------------------------------------------------------------------------------------------+
+
+Antes:  ORO=500 heroes=0
+Despues: ORO=500 heroes=0
+
+VEREDICTO: OK: el token del jugador NO puede escribir las llaves protegidas (401), las llaves publicas/default si se escriben pero el servidor no las usa, y el estado del servidor quedo intacto.
+
+JSON: C:\Users\USER\Desktop\Quizzerttack\recursos\evidencias\lab16\auditoria-escrituras-20261206-214551.json

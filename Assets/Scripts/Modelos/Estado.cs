@@ -295,6 +295,18 @@ namespace Lab09
         public double Descuento { get; set; } = 0.0;
         public bool DescuentoAplicado { get; set; } = false;
         public int Saldo { get; set; } = 0;
+        public bool Repetida { get; set; } = false;
+        public bool Conflicto { get; set; } = false;
+        public string Mensaje { get; set; } = "";
+    }
+
+    [Serializable]
+    public class ResultadoEstadoInicialDto
+    {
+        public bool Exito { get; set; } = false;
+        public bool RecienInicializado { get; set; } = false;
+        public int Saldo { get; set; } = 0;
+        public int Heroes { get; set; } = 0;
         public string Mensaje { get; set; } = "";
     }
 }

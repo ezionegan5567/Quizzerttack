@@ -1,0 +1,208 @@
+{
+  "paso": "2",
+  "ambito": "Verificacion de errores recurrentes corregidos",
+  "ambiente": "development",
+  "fechaUtc": "2026-12-07T02:58:34.322186+00:00",
+  "projectId": "5906c36b-06d8-410b-91be-cf367616022a",
+  "jugador": "bFrG9GrKFUm5rsmh4UjVSIucKC9K",
+  "pruebas": {
+    "BuscarRival": [
+      {
+        "intento": 1,
+        "http": 200,
+        "ms": 499.1,
+        "detalle": {
+          "hubo": false,
+          "mensaje": "No hay rivales en la franja final ±10.",
+          "rivalPlayerId": "",
+          "consultas": 5
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 2,
+        "http": 200,
+        "ms": 498.6,
+        "detalle": {
+          "hubo": false,
+          "mensaje": "No hay rivales en la franja final ±10.",
+          "rivalPlayerId": "",
+          "consultas": 5
+        },
+        "error": null,
+        "crudo": null
+      }
+    ],
+    "BuscarRivalAplanado": [
+      {
+        "intento": 1,
+        "http": 422,
+        "ms": 313.5,
+        "detalle": {},
+        "error": "Object reference not set to an instance of an object.",
+        "crudo": null
+      }
+    ],
+    "VistaEvento": [
+      {
+        "intento": 1,
+        "http": 200,
+        "ms": 393.3,
+        "detalle": {
+          "activo": false,
+          "segundosRestantes": 0,
+          "mensaje": "No hay evento activo: se juega con los numeros base del S10."
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 2,
+        "http": 200,
+        "ms": 346.9,
+        "detalle": {
+          "activo": false,
+          "segundosRestantes": 0,
+          "mensaje": "No hay evento activo: se juega con los numeros base del S10."
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 3,
+        "http": 200,
+        "ms": 430.6,
+        "detalle": {
+          "activo": false,
+          "segundosRestantes": 0,
+          "mensaje": "No hay evento activo: se juega con los numeros base del S10."
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 4,
+        "http": 200,
+        "ms": 358.7,
+        "detalle": {
+          "activo": false,
+          "segundosRestantes": 0,
+          "mensaje": "No hay evento activo: se juega con los numeros base del S10."
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 5,
+        "http": 200,
+        "ms": 362.7,
+        "detalle": {
+          "activo": false,
+          "segundosRestantes": 0,
+          "mensaje": "No hay evento activo: se juega con los numeros base del S10."
+        },
+        "error": null,
+        "crudo": null
+      }
+    ],
+    "VistaTemporada": [
+      {
+        "intento": 1,
+        "http": 200,
+        "ms": 476.0,
+        "detalle": {
+          "tabla": "trofeos_dvsc",
+          "tier": "",
+          "trofeos": 0,
+          "puesto": 0,
+          "segundosRestantes": 0
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 2,
+        "http": 200,
+        "ms": 435.8,
+        "detalle": {
+          "tabla": "trofeos_dvsc",
+          "tier": "",
+          "trofeos": 0,
+          "puesto": 0,
+          "segundosRestantes": 0
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 3,
+        "http": 200,
+        "ms": 413.5,
+        "detalle": {
+          "tabla": "trofeos_dvsc",
+          "tier": "",
+          "trofeos": 0,
+          "puesto": 0,
+          "segundosRestantes": 0
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 4,
+        "http": 200,
+        "ms": 418.9,
+        "detalle": {
+          "tabla": "trofeos_dvsc",
+          "tier": "",
+          "trofeos": 0,
+          "puesto": 0,
+          "segundosRestantes": 0
+        },
+        "error": null,
+        "crudo": null
+      },
+      {
+        "intento": 5,
+        "http": 200,
+        "ms": 402.6,
+        "detalle": {
+          "tabla": "trofeos_dvsc",
+          "tier": "",
+          "trofeos": 0,
+          "puesto": 0,
+          "segundosRestantes": 0
+        },
+        "error": null,
+        "crudo": null
+      }
+    ],
+    "GetMatchStateInvalido": [
+      {
+        "intento": 1,
+        "http": 422,
+        "ms": 332.8,
+        "detalle": {},
+        "error": "Código de partida no válido.",
+        "crudo": null
+      },
+      {
+        "intento": 2,
+        "http": 422,
+        "ms": 319.7,
+        "detalle": {},
+        "error": "Código de partida no válido.",
+        "crudo": null
+      }
+    ]
+  },
+  "veredicto": {
+    "buscarRivalOk": true,
+    "vistaEventoOk": true,
+    "vistaTemporadaOk": true,
+    "rechazoControlado": true,
+    "hallazgos": [],
+    "texto": "OK: BuscarRival ya responde 200, las dos vistas responden 200 y el codigo invalido se rechaza de forma controlada. El error de validacion queda registrado como ERROR: conviene bajarlo a WARNING."
+  }
+}

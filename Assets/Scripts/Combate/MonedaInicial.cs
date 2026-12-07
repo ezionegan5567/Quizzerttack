@@ -4,6 +4,9 @@ using System.Collections;
 
 public class MonedaInicial : MonoBehaviour
 {
+    // El selector de mazo del campo de batalla pide esperar antes de lanzar la moneda.
+    public static bool EsperarSeleccionDeMazo;
+
     [Header("UI")]
     public TextMeshProUGUI textoMoneda;
     public RectTransform monedaVisual;
@@ -43,6 +46,23 @@ public class MonedaInicial : MonoBehaviour
                 }
             }
         }
+        if (EsperarSeleccionDeMazo)
+        {
+            EsperarSeleccionDeMazo = false;
+            return;
+        }
+
+        StartCoroutine(RutinaMoneda());
+    }
+
+    // La llama el selector de mazo cuando el jugador ya eligió sus cartas.
+    public void ReiniciarTirada()
+    {
+        EsperarSeleccionDeMazo = false;
+        StopAllCoroutines();
+        if (gestor == null) gestor = Object.FindFirstObjectByType<GestorTurnos>();
+        if (textoMoneda != null) textoMoneda.gameObject.SetActive(true);
+        if (monedaVisual != null) monedaVisual.gameObject.SetActive(true);
         StartCoroutine(RutinaMoneda());
     }
 

@@ -1,0 +1,22 @@
+{
+    "paso":  1,
+    "ambito":  "Exportacion y clasificacion de logs de Cloud Code",
+    "ambiente":  "production",
+    "proyecto":  "5906c36b-06d8-410b-91be-cf367616022a",
+    "desde":  "now-30d",
+    "hasta":  "now",
+    "fechaUtc":  "2026-12-07T03:03:51.7871029Z",
+    "paginas":  1,
+    "totalInformado":  0,
+    "total":  0,
+    "porSeveridad":  [
+
+                     ],
+    "topFirmas":  [
+
+                  ],
+    "errores":  [
+
+                ],
+    "errorPagina":  ""
+}

@@ -1,0 +1,64 @@
+PASO 6 - INVENTARIO DEL SISTEMA DESPLEGADO
+Proyecto: 5906c36b-06d8-410b-91be-cf367616022a
+Fecha UTC: 2026-12-07T03:03:58.1480181Z
+
+AMBIENTE: development
+  Modulos de Cloud Code:
+    - QuizzerMatch: 8 endpoints | modificado 2026-12-01T04:47:04
+      CancelQuickMatch, CreateMatch, GetActiveMatch, GetMatchState, GetProtocolVersion, JoinMatch, PlayMove, QuickMatch
+    - Tienda: 14 endpoints | modificado 2026-12-06T22:19:02
+      BuscarRival, ComprarHeroe, DesbloquearNodo, EstadoInicial, ForzarErrorPrueba, HoraDelServidor, PublicarInventario, ReclamarBonusBienvenida, RepetirCombate, ResolverCombate, ResolverCombateProgresion, ResolverCombatePvp, VistaEvento, VistaTemporada
+  Indices de Cloud Save:
+    - nivel_1 (default, READY): nivel asc=True
+    - trofeos_-1 (default, READY): trofeos asc=False
+    - nivel_1 (public, READY): nivel asc=True
+    - trofeos_-1 (public, READY): trofeos asc=False
+  Leaderboards:
+    - trofeos_dvsc: Trofeos del curso
+  Politica del proyecto:
+    - DenyPlayerWriteLeaderboards: Deny Player sobre urn:ugs:leaderboards:/**
+  Politicas por jugador: 0
+  Remote Config exportado: 
+  AVISO: Remote Config no se pudo exportar (401: el CLI de Hub no tiene permiso de Remote Config Admin); las llaves se toman del codigo.
+
+AMBIENTE: production
+  Modulos de Cloud Code:
+    - QuizzerMatch: 5 endpoints | modificado 2026-11-05T23:05:05
+      CreateMatch, GetMatchState, GetProtocolVersion, JoinMatch, PlayMove
+    - Tienda: 11 endpoints | modificado 2026-11-09T21:36:35
+      BuscarRival, ComprarHeroe, DesbloquearNodo, PublicarInventario, ReclamarBonusBienvenida, RepetirCombate, ResolverCombate, ResolverCombateProgresion, ResolverCombatePvp, VistaEvento, VistaTemporada
+  Indices de Cloud Save:
+    - nivel_1 (default, READY): nivel asc=True
+    - trofeos_-1 (default, READY): trofeos asc=False
+    - nivel_1 (public, READY): nivel asc=True
+    - trofeos_-1 (public, READY): trofeos asc=False
+  Leaderboards:
+    - 987654321: Clasificatoria
+    - trofeos_dvsc: Trofeos del curso
+  Politica del proyecto:
+    - DenyPlayerWriteLeaderboards: Deny Player sobre urn:ugs:leaderboards:/**
+  Politicas por jugador: 0
+  Remote Config exportado: 
+  AVISO: Remote Config no se pudo exportar (401: el CLI de Hub no tiene permiso de Remote Config Admin); las llaves se toman del codigo.
+
+COMPARACION DEVELOPMENT vs PRODUCTION
+  QuizzerMatch: deriva | dev 2026-12-01T04:47:04 (8 endpoints) | prod 2026-11-05T23:05:05 (5 endpoints)
+    faltan en produccion: CancelQuickMatch, GetActiveMatch, QuickMatch
+  Tienda: deriva | dev 2026-12-06T22:19:02 (14 endpoints) | prod 2026-11-09T21:36:35 (11 endpoints)
+    faltan en produccion: EstadoInicial, ForzarErrorPrueba, HoraDelServidor
+
+LLAVES DE CLOUD SAVE (segun el codigo)
+  - saldos [protected]: monedas del jugador
+  - inventario [protected]: heroes y objetos
+  - operaciones [protected]: idempotencia (ultimos 20)
+  - progreso [protected]: trofeos y desbloqueos
+  - perfil [protected]: nivel y experiencia
+  - ultimo_combate [protected]: recibo del combate
+  - control_estado [protected]: version del inicializador
+  - defensa [public]: defensa PvP visible
+  - nivel [public]: indice de emparejamiento
+  - trofeos [default]: indice del ranking
+LLAVES DE REMOTE CONFIG (segun el codigo): tabla_heroes, rivales_npc, progresion, campana_evento, bienvenida, temporada
+
+JSON: inventario-sistema-20261206-220358.json
+Nota: las URLs firmadas de descarga se ocultan a proposito (son credenciales temporales).

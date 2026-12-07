@@ -337,7 +337,7 @@ MonoBehaviour:
   entorno: development
   usuarioEjemplo: alexander.dvsc
   claveEjemplo: Quizzer2026!
-  escenaSiguiente: Main Menu
+  escenaSiguiente: OpeningMainScene
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

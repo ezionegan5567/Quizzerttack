@@ -1,0 +1,178 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 540.00] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1014 >>
+stream
+0.000 0.520 0.520 rg 0.00 532.00 960.00 8.00 re f
+BT /F2 12.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 56.00 62.00 Tm (01 / 06) Tj ET
+BT /F2 34.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 56.00 432.00 Tm (QuizzerTack · Lab 16) Tj ET
+BT /F1 17.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 400.00 Tm (Auditoría de seguridad, escalabilidad y resiliencia) Tj ET
+0.900 0.920 0.950 RG 1.20 w 56.00 382.00 m 904.00 382.00 l S
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 340.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 340.00 Tm (Qué se auditó y qué se dejó intacto) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 308.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 308.00 Tm (Evidencia real, no la de la guía) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 276.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 276.00 Tm (Cierre: demo y entrega) Tj ET
+BT /F1 11.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 42.00 Tm (Equipo NN · 06/12/2026 · development) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 540.00] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1297 >>
+stream
+0.000 0.520 0.520 rg 0.00 532.00 960.00 8.00 re f
+BT /F2 12.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 56.00 62.00 Tm (02 / 06) Tj ET
+BT /F2 34.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 56.00 432.00 Tm (1 · Contexto y alcance) Tj ET
+BT /F1 17.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 400.00 Tm (Auditar sin romper) Tj ET
+0.900 0.920 0.950 RG 1.20 w 56.00 382.00 m 904.00 382.00 l S
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 340.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 340.00 Tm (Entorno de prueba: development. production no se modificó.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 308.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 308.00 Tm (Evidencia: 468 logs en 30 días y 12 errores.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 276.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 276.00 Tm (Escena: pruebas de tareas; scripts reproducibles en recursos/pruebas.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 244.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 244.00 Tm (Límites: production sin logs; exportación de Remote Config con 401.) Tj ET
+BT /F1 11.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 42.00 Tm (Mensaje: la auditoría es de solo lectura y se puede repetir.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 540.00] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1508 >>
+stream
+0.000 0.520 0.520 rg 0.00 532.00 960.00 8.00 re f
+BT /F2 12.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 56.00 62.00 Tm (03 / 06) Tj ET
+BT /F2 34.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 56.00 432.00 Tm (2 · Seguridad) Tj ET
+BT /F1 17.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 400.00 Tm (El cliente no puede escribir la economía) Tj ET
+0.900 0.920 0.950 RG 1.20 w 56.00 382.00 m 904.00 382.00 l S
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 340.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 340.00 Tm (Escritura protegida: 401 · estado intacto: 500 ORO y 0 héroes.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 308.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 308.00 Tm (Misma llave en default: 200, pero el servidor no la usa.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 276.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 276.00 Tm (Secretos: 0 críticos, 0 altos, 0 tokens en URLs.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 244.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 244.00 Tm (Parámetros extra ignorados: precio 500, saldo 0.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 212.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 212.00 Tm (Hallazgo: idOperacion de 65/100.000 caracteres aceptado por el servidor.) Tj ET
+BT /F1 11.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 42.00 Tm (Mensaje: la frontera es la clase de acceso, no el nombre de la llave.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 540.00] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1430 >>
+stream
+0.000 0.520 0.520 rg 0.00 532.00 960.00 8.00 re f
+BT /F2 12.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 56.00 62.00 Tm (04 / 06) Tj ET
+BT /F2 34.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 56.00 432.00 Tm (3 · Escalabilidad) Tj ET
+BT /F1 17.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 400.00 Tm (Aguanta el corte y tiene palancas claras) Tj ET
+0.900 0.920 0.950 RG 1.20 w 56.00 382.00 m 904.00 382.00 l S
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 340.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 340.00 Tm (10.000 de oro en 54 llamadas.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 308.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 308.00 Tm (314 operaciones concurrentes · p95 1.200 ms.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 276.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 276.00 Tm (50 compras: 50/50 · p95 485 ms · p99 681 ms.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 244.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 244.00 Tm (Carrera 20: 20/20 con 1 éxito y 0 dobles.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 212.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 212.00 Tm (Palanca: cachear configuración y separar el recibo idempotente.) Tj ET
+BT /F1 11.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 42.00 Tm (Mensaje: primero medir p99 y coste; después escalar.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 540.00] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1418 >>
+stream
+0.000 0.520 0.520 rg 0.00 532.00 960.00 8.00 re f
+BT /F2 12.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 56.00 62.00 Tm (05 / 06) Tj ET
+BT /F2 34.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 56.00 432.00 Tm (4 · Resiliencia) Tj ET
+BT /F1 17.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 400.00 Tm (Reintentar sin duplicar) Tj ET
+0.900 0.920 0.950 RG 1.20 w 56.00 382.00 m 904.00 382.00 l S
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 340.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 340.00 Tm (2.000 ms de latencia y 30 % de pérdida.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 308.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 308.00 Tm (Sesión de 64–81 s con hasta 10 intentos.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 276.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 276.00 Tm (5 compras + 5 combates = una sola aplicación.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 244.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 244.00 Tm (Carga sostenida: 60 % del throughput, backlog 7,7 %.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 212.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 212.00 Tm (Sin transacción global: recibo + idempotencia + compensación.) Tj ET
+BT /F1 11.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 42.00 Tm (Mensaje: el sistema se degrada, no colapsa.) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 540.00] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 1269 >>
+stream
+0.000 0.520 0.520 rg 0.00 532.00 960.00 8.00 re f
+BT /F2 12.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 56.00 62.00 Tm (06 / 06) Tj ET
+BT /F2 34.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 56.00 432.00 Tm (5 · Arquitectura, cierre y demo) Tj ET
+BT /F1 17.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 400.00 Tm (Lo desplegado manda) Tj ET
+0.900 0.920 0.950 RG 1.20 w 56.00 382.00 m 904.00 382.00 l S
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 340.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 340.00 Tm (Tienda: 14 endpoints en dev vs 11 en prod.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 308.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 308.00 Tm (QuizzerMatch: 8 vs 5.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 276.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 276.00 Tm (Demo: escrituras ? parámetros ? inventario ? diagrama.) Tj ET
+BT /F2 18.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 66.00 244.00 Tm (•) Tj ET
+BT /F1 16.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 92.00 244.00 Tm (Entrega: PDF, SVG y presentación; production queda pendiente con autorización.) Tj ET
+BT /F1 11.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 56.00 42.00 Tm (Cierre: decisiones con evidencia y un plan claro para producción.) Tj ET
+endstream
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000155 00000 n 
+0000000252 00000 n 
+0000000354 00000 n 
+0000000459 00000 n 
+0000000611 00000 n 
+0000001677 00000 n 
+0000001829 00000 n 
+0000003178 00000 n 
+0000003332 00000 n 
+0000004893 00000 n 
+0000005047 00000 n 
+0000006530 00000 n 
+0000006684 00000 n 
+0000008155 00000 n 
+0000008309 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+9631
+%%EOF

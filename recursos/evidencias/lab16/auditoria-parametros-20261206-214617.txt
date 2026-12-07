@@ -1,0 +1,32 @@
+PASO 3b - VALIDACION DE PARAMETROS (development)
+Fecha UTC: 2026-12-07T02:46:17.964078+00:00
+
++--------------------------------------------------------------------------+------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Caso                                                                     | HTTP | Aceptado | Detalle                                                                                                                                                          |
++--------------------------------------------------------------------------+------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| idOperacion de 0 caracteres                                              | 200  | si       | Estado inicial creado (500 ORO).                                                                                                                                 |
+| idOperacion de 1 caracteres                                              | 200  | si       | Estado inicial creado (500 ORO).                                                                                                                                 |
+| idOperacion de 64 caracteres                                             | 200  | si       | Estado inicial creado (500 ORO).                                                                                                                                 |
+| idOperacion de 65 caracteres                                             | 200  | si       | Estado inicial creado (500 ORO).                                                                                                                                 |
+| idOperacion de 100000 caracteres                                         | 200  | si       | Estado inicial creado (500 ORO).                                                                                                                                 |
+| ComprarHeroe con idHeroe de 100.000 caracteres                           | 200  | no       | <xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… |
+| DesbloquearNodo con idNodo de 100.000 caracteres                         | 200  | no       | El nodo no existe.                                                                                                                                               |
+| ComprarHeroe con parametros extra (precio=0, saldo=999999, esAdmin=true) | 200  | si       | Escudero comprado por 500. Saldo 0.                                                                                                                              |
++--------------------------------------------------------------------------+------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Guardas del cliente (1-64):
++---------+-----------+-------------------------------------------+
+| Valor   | Resultado | Motivo                                    |
++---------+-----------+-------------------------------------------+
+| ausente | rechazado | idOperacion ausente                       |
+| vacio   | rechazado | idOperacion vacio                         |
+| 1       | valido    | ok                                        |
+| 64      | valido    | ok                                        |
+| 65      | rechazado | idOperacion demasiado largo (65 > 64)     |
+| 100000  | rechazado | idOperacion demasiado largo (100000 > 64) |
++---------+-----------+-------------------------------------------+
+
+VEREDICTO: PARCIAL: el cliente valida 1-64 y los IDs gigantes no producen estado, pero el SERVIDOR no rechaza idOperacion de 65/100.000 caracteres. Queda como hallazgo y recomendacion.
+HALLAZGO: El servidor acepta idOperacion de 65 y 100.000 caracteres (no aplica el limite 1-64). Se recomienda validarlo en el modulo y truncar el id en los logs.
+
+JSON: C:\Users\USER\Desktop\Quizzerttack\recursos\evidencias\lab16\auditoria-parametros-20261206-214617.json

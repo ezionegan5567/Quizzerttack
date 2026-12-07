@@ -170,6 +170,43 @@ namespace Tienda
         // recompensa y el estado se guardan en UNA sola transacción.
         const int MaxHeroesPorEquipo = 3;
 
+        [CloudCodeFunction("EstadoInicial")]
+        public async Task<ResultadoEstadoInicial> EstadoInicial(
+            IExecutionContext context, IGameApiClient api, string idOperacion = "-")
+        {
+            var contador = Metricas.Iniciar();
+            ResultadoEstadoInicial resultado = null;
+            try
+            {
+                var almacen = new AlmacenCloudSave(context, api);
+                var estadoLocks = await InicializadorEstado.AsegurarInicializadoAsync(almacen, context.PlayerId);
+                contador.LeerCloudSave(1);
+                if (estadoLocks.FueInicializadoAhora) contador.Escribir(1);
+
+                resultado = new ResultadoEstadoInicial
+                {
+                    Exito = true,
+                    RecienInicializado = estadoLocks.FueInicializadoAhora,
+                    Saldo = estadoLocks.Estado.Saldos.Monedas,
+                    Heroes = estadoLocks.Estado.Inventario.Heroes.Count,
+                    Mensaje = estadoLocks.FueInicializadoAhora
+                        ? $"Estado inicial creado ({estadoLocks.Estado.Saldos.Monedas} ORO)."
+                        : $"Estado ya inicializado ({estadoLocks.Estado.Saldos.Monedas} ORO)."
+                };
+                return resultado;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "Fallo en EstadoInicial: {Traza}", e.StackTrace);
+                throw;
+            }
+            finally
+            {
+                Metricas.Registrar(_logger, "EstadoInicial", idOperacion,
+                    resultado == null ? "error" : "ok", contador);
+            }
+        }
+
         [CloudCodeFunction("ResolverCombate")]
         public async Task<ResultadoCombate> ResolverCombate(
             IExecutionContext context, IGameApiClient api, List<string> equipo, string idRival, string idOperacion = "-")
@@ -178,7 +215,7 @@ namespace Tienda
             ResultadoCombate resultado = null;
             try
             {
-                resultado = await ResolverCombateInterno(context, api, equipo, idRival, contador);
+                resultado = await ResolverCombateInterno(context, api, equipo, idRival, idOperacion, contador);
                 return resultado;
             }
             catch (Exception e)
@@ -194,40 +231,50 @@ namespace Tienda
         }
 
         async Task<ResultadoCombate> ResolverCombateInterno(
-            IExecutionContext context, IGameApiClient api, List<string> equipo, string idRival, ContadorOperacion contador)
+            IExecutionContext context, IGameApiClient api, List<string> equipo, string idRival, string idOperacion, ContadorOperacion contador)
         {
-            // 1. La entrada (paso 2): 1..3 héroes, sin repetidos, sin el héroe coloso.
-            if (equipo == null || equipo.Count == 0 || equipo.Count > MaxHeroesPorEquipo)
-                return Rechazo($"El equipo lleva entre 1 y {MaxHeroesPorEquipo} héroes.");
-            if (equipo.Distinct().Count() != equipo.Count)
-                return Rechazo("El equipo no puede llevar el mismo héroe dos veces.");
+            // 1. La entrada (paso 2): ValidarEquipo es pura y se prueba sin nube.
+            var errorEquipo = Combate.ValidarEquipo(equipo);
+            if (errorEquipo != null) return Rechazo(errorEquipo);
             if (string.IsNullOrWhiteSpace(idRival))
                 return Rechazo("Falta el rival (idRival).");
-            if (equipo.Contains(Llaves.HeroeColoso))
-                return Rechazo($"{Llaves.HeroeColoso} no es peleable.");
 
-            // 2. Cloud Save PROTEGIDO con el token del servicio (paso 3): dice QUÉ tienes.
-            var estado = await LeerEstadoAsync(context, api, context.PlayerId);
+            // 2. Estado protegido con inicialización segura y write locks.
+            var almacen = new AlmacenCloudSave(context, api);
+            var estadoLocks = await InicializadorEstado.AsegurarInicializadoAsync(almacen, context.PlayerId);
+            var estado = estadoLocks.Estado;
             contador.LeerCloudSave(2); // control_estado + estado
-            foreach (var id in equipo)
-                if (!estado.Inventario.Heroes.Any(h => h.Id == id))
-                    return Rechazo($"{id} no está en tu inventario.", estado.Saldos.Monedas);
 
-            // 3. Remote Config con el token del jugador, las DOS llaves en una petición:
-            //    tabla_heroes dice CUÁNTO vale y rivales_npc dice QUIÉN es el rival.
+            string contenidoOp = $"combate:{idRival}:{string.Join(",", equipo)}";
+            var estadoRecibo = HistorialRecibos.Consultar(estado.Operaciones, idOperacion, "combate", contenidoOp, out var recibo);
+            if (estadoRecibo == EstadoRecibo.ConflictoContenido)
+                return Rechazo("Ese idOperacion ya se usó con otro contenido.", estado.Saldos.Monedas);
+            if (estadoRecibo == EstadoRecibo.Repetido && recibo != null && !string.IsNullOrEmpty(recibo.RespuestaJson))
+            {
+                var previo = JsonConvert.DeserializeObject<ResultadoCombate>(recibo.RespuestaJson);
+                if (previo != null)
+                {
+                    previo.Repetida = true;
+                    return previo;
+                }
+            }
+
+            // 3. Remote Config con el token del jugador, las DOS llaves en una petición.
             var tablas = await LeerTablasAsync(context, api);
             contador.LeerRemoteConfig(1); // 1 llamada a Remote Config (tabla_heroes + rivales_npc)
             var rival = tablas.RivalPorId(idRival);
             if (rival == null || rival.Equipo == null || rival.Equipo.Count == 0)
                 return Rechazo($"No existe el rival <{idRival}>.", estado.Saldos.Monedas);
 
-            // 4. Los dos equipos, con las stats de la tabla (el cliente no las pone).
-            var propios = ArmarUnidades(equipo, tablas, estado.Inventario);
-            var rivales = ArmarUnidades(rival.Equipo, tablas, null);
+            // 4. Los dos equipos, con las stats de la tabla y validación de inventario.
+            var propios = Combate.ArmarEquipo(equipo, tablas, estado.Inventario, out var errPropios);
+            if (propios == null)
+                return Rechazo(errPropios ?? "Equipo propio inválido.", estado.Saldos.Monedas);
+            var rivales = Combate.ArmarEquipo(rival.Equipo, tablas, null, out var errRivales);
+            if (rivales == null)
+                return Rechazo(errRivales ?? "Equipo rival inválido.", estado.Saldos.Monedas);
 
-            // 4b. LAB 12 (paso 2): el evento entra en el combate EN EL SERVIDOR. El daño
-            //     escala el ataque PROPIO antes de simular; el equipo que se congela en
-            //     ultimo_combate ya va escalado, asi RepetirCombate sale identica.
+            // 4b. LAB 12 (paso 2): el evento entra en el combate EN EL SERVIDOR.
             var liveOps = await LiveOps.LeerAsync(context, api, ReglasEvento.EsNuevo(estado.Perfil.NivelCuenta));
             contador.LeerRemoteConfig(1); // 1 llamada a Remote Config (evento)
             var ahora = DateTime.UtcNow;
@@ -237,12 +284,10 @@ namespace Tienda
 
             // 5. La semilla nace AQUÍ: el cliente ni la elige ni la conoce de antemano.
             int semilla = Random.Shared.Next(1, int.MaxValue);
-            var pelea = Batalla.Similar(propios, rivales, semilla);
+            var pelea = Combate.Simular(propios, rivales, semilla);
 
             // 6. Recompensa y estado, con la MISMA semilla y los equipos congelados.
             int premio = pelea.Victoria ? rival.Moneda : 0;
-            // LAB 11 (paso 4): los trofeos SUMAN los del rival al ganar y RESTAN la mitad al
-            // perder, con suelo en cero (ReglasProgresion.CambioDeTrofeos).
             int trofeosCambio = ReglasProgresion.CambioDeTrofeos(
                 estado.Progreso.Trofeos, pelea.Victoria, rival.Trofeos);
             estado.Saldos.Monedas += premio;
@@ -261,22 +306,32 @@ namespace Tienda
                 SaldoResultante = estado.Saldos.Monedas
             };
 
-            // 7. Premio + progreso + pelea en UNA sola escritura (o entran los tres o ninguno).
-            await EscribirCombateBatchAsync(context, api, estado);
-            contador.Escribir(1); // lote protegido (premio + progreso + ultimo_combate)
-
-            // 8. LAB 11 (paso 3): el combate YA está a salvo; ahora se publica el TOTAL en la
-            //    tabla con el token del SERVICIO. Si la tabla falla, el combate no se pierde
-            //    (se manda el total y no la diferencia: el próximo combate la corrige).
-            int puesto = await Ranking.PublicarTrofeosAsync(api, context, context.PlayerId, estado.Progreso.Trofeos);
-            contador.Escribir(1); // puntaje publicado en la tabla
-
             var resultado = ResultadoDe(pelea, rival, estado.Saldos.Monedas, false);
             resultado.TrofeosCambio = trofeosCambio;
-            resultado.PuestoEnRanking = puesto;
             resultado.EventoActivo = eventoActivo;
             resultado.EventoNombre = eventoActivo ? liveOps.Evento.Nombre : "";
             resultado.FactorDano = factor;
+
+            HistorialRecibos.Registrar(estado.Operaciones, idOperacion, "combate", contenidoOp,
+                JsonConvert.SerializeObject(resultado), ahora);
+
+            // 7. Premio + progreso + pelea + recibo en UNA sola escritura con write lock.
+            var lote = new List<ItemAlmacen>
+            {
+                InicializadorEstado.ItemPara(LlavesProgresion.Saldos, estado.Saldos, estadoLocks.Locks),
+                InicializadorEstado.ItemPara(LlavesProgresion.Progreso, estado.Progreso, estadoLocks.Locks),
+                InicializadorEstado.ItemPara(LlavesProgresion.UltimoCombate, estado.UltimoCombate, estadoLocks.Locks),
+                InicializadorEstado.ItemPara(LlavesProgresion.Operaciones, estado.Operaciones, estadoLocks.Locks)
+            };
+            bool escrito = await almacen.EscribirLoteAsync(context.PlayerId, lote);
+            if (!escrito)
+                return Rechazo("El estado cambió mientras se resolvía el combate, vuelve a intentar.", estado.Saldos.Monedas - premio);
+            contador.Escribir(1); // lote protegido
+
+            // 8. LAB 11 (paso 3): el combate YA está a salvo; ahora se publica el TOTAL en la tabla.
+            int puesto = await Ranking.PublicarTrofeosAsync(api, context, context.PlayerId, estado.Progreso.Trofeos);
+            contador.Escribir(1); // puntaje publicado en la tabla
+            resultado.PuestoEnRanking = puesto;
             return resultado;
         }
 
@@ -630,7 +685,7 @@ namespace Tienda
             ResultadoCompra resultado = null;
             try
             {
-                resultado = await ComprarHeroeInterno(context, api, idHeroe, contador);
+                resultado = await ComprarHeroeInterno(context, api, idHeroe, idOperacion, contador);
                 return resultado;
             }
             catch (Exception e)
@@ -646,14 +701,38 @@ namespace Tienda
         }
 
         async Task<ResultadoCompra> ComprarHeroeInterno(
-            IExecutionContext context, IGameApiClient api, string idHeroe, ContadorOperacion contador)
+            IExecutionContext context, IGameApiClient api, string idHeroe, string idOperacion, ContadorOperacion contador)
         {
             var item = Catalogo.Buscar(idHeroe);
             if (item == null)
                 return new ResultadoCompra { Mensaje = $"<{idHeroe}> no esta en el catalogo de la tienda." };
 
-            var estado = await LeerEstadoAsync(context, api, context.PlayerId);
+            var almacen = new AlmacenCloudSave(context, api);
+            var estadoLocks = await InicializadorEstado.AsegurarInicializadoAsync(almacen, context.PlayerId);
+            var estado = estadoLocks.Estado;
             contador.LeerCloudSave(2); // control_estado + estado
+
+            string contenidoOp = $"compra:{item.Id}";
+            var estadoRecibo = HistorialRecibos.Consultar(estado.Operaciones, idOperacion, "compra", contenidoOp, out var recibo);
+            if (estadoRecibo == EstadoRecibo.ConflictoContenido)
+            {
+                return new ResultadoCompra
+                {
+                    Exito = false, Heroe = item.Id, Nombre = item.Nombre,
+                    Saldo = estado.Saldos.Monedas,
+                    Mensaje = "Ese idOperacion ya se usó con otro contenido."
+                };
+            }
+            if (estadoRecibo == EstadoRecibo.Repetido && recibo != null && !string.IsNullOrEmpty(recibo.RespuestaJson))
+            {
+                var previo = JsonConvert.DeserializeObject<ResultadoCompra>(recibo.RespuestaJson);
+                if (previo != null)
+                {
+                    previo.Repetida = true;
+                    return previo;
+                }
+            }
+
             if (estado.Inventario.Heroes.Any(h => h.Id == item.Id))
                 return new ResultadoCompra
                 {
@@ -680,6 +759,7 @@ namespace Tienda
                     Mensaje = $"Te faltan {precio - estado.Saldos.Monedas} ORO: {item.Nombre} cuesta {precio}."
                 };
 
+            int saldoAntes = estado.Saldos.Monedas;
             estado.Saldos.Monedas -= (int)precio;
             TablaRivales.Heroes.TryGetValue(item.Id, out var stats);
             estado.Inventario.Heroes.Add(new HeroeEstado
@@ -688,10 +768,8 @@ namespace Tienda
                 Vida = stats.vida > 0 ? stats.vida : 100,
                 Ataque = stats.ataque > 0 ? stats.ataque : 20
             });
-            await EscribirEstadoBatchAsync(context, api, estado);
-            contador.Escribir(1); // lote protegido (saldo + inventario)
 
-            return new ResultadoCompra
+            var res = new ResultadoCompra
             {
                 Exito = true, Heroe = item.Id, Nombre = item.Nombre,
                 PrecioBase = item.Precio, Precio = precio, Descuento = descuento,
@@ -700,6 +778,30 @@ namespace Tienda
                     ? $"{item.Nombre} en oferta: {item.Precio} -> {precio} (-{descuento * 100:0.#} %). Saldo {estado.Saldos.Monedas}."
                     : $"{item.Nombre} comprado por {precio}. Saldo {estado.Saldos.Monedas}."
             };
+
+            HistorialRecibos.Registrar(estado.Operaciones, idOperacion, "compra", contenidoOp,
+                JsonConvert.SerializeObject(res), ahora);
+
+            var lote = new List<ItemAlmacen>
+            {
+                InicializadorEstado.ItemPara(Llaves.Inventario, estado.Inventario, estadoLocks.Locks),
+                InicializadorEstado.ItemPara(LlavesProgresion.Saldos, estado.Saldos, estadoLocks.Locks),
+                InicializadorEstado.ItemPara(LlavesProgresion.Operaciones, estado.Operaciones, estadoLocks.Locks),
+                InicializadorEstado.ItemPara(InicializadorEstado.ClaveControl, estadoLocks.Control, estadoLocks.Locks)
+            };
+            bool escrito = await almacen.EscribirLoteAsync(context.PlayerId, lote);
+            if (!escrito)
+            {
+                return new ResultadoCompra
+                {
+                    Exito = false, Conflicto = true, Heroe = item.Id, Nombre = item.Nombre,
+                    PrecioBase = item.Precio, Precio = precio, Descuento = descuento,
+                    DescuentoAplicado = aplicado, Saldo = saldoAntes,
+                    Mensaje = "El estado cambió mientras comprabas, vuelve a intentar."
+                };
+            }
+            contador.Escribir(1); // lote protegido (saldo + inventario + recibo)
+            return res;
         }
 
         // ================= LAB14: HORA DEL SERVIDOR (verificación del despliegue) =================

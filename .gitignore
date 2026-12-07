@@ -133,3 +133,4 @@ InitTestScene*.unity*
 /recursos/respaldos/*.ccmzip
 /recursos/evidencias/*.log
 /recursos/evidencias/*.txt
+.aider*

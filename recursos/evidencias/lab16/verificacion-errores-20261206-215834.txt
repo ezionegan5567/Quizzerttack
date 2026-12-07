@@ -1,0 +1,23 @@
+PASO 2 - VERIFICACION DE ERRORES RECURRENTES (development)
+Fecha UTC: 2026-12-07T02:58:34.322186+00:00
+Jugador de prueba: bFrG9GrKFUm5rsmh4UjVSIucKC9K
+
++-----------------------+------------+------+---------------+
+| Prueba                | Respuestas | HTTP | Latencia (ms) |
++-----------------------+------------+------+---------------+
+| BuscarRival           | 2/2        | 200  | 499-499       |
+| BuscarRivalAplanado   | 1/1        | 422  | 314-314       |
+| VistaEvento           | 5/5        | 200  | 347-431       |
+| VistaTemporada        | 5/5        | 200  | 403-476       |
+| GetMatchStateInvalido | 2/2        | 422  | 320-333       |
++-----------------------+------------+------+---------------+
+
+Antes / despues:
+  - BuscarRival: 400 Bad Request (indice nivel_1 ausente) -> 200 con el indice publico listo.
+  - VistaEvento: 400 segun la guia -> 200 con valores por defecto (sin evento activo).
+  - VistaTemporada: 511 segun la guia -> 200 con la tabla y el cierre.
+  - GetMatchState con codigo invalido: rechazo controlado (validacion).
+
+VEREDICTO: OK: BuscarRival ya responde 200, las dos vistas responden 200 y el codigo invalido se rechaza de forma controlada. El error de validacion queda registrado como ERROR: conviene bajarlo a WARNING.
+
+JSON: C:\Users\USER\Desktop\Quizzerttack\recursos\evidencias\lab16\verificacion-errores-20261206-215834.json

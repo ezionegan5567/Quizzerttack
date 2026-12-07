@@ -88,8 +88,10 @@ public class CartaSeleccion : MonoBehaviour, IPointerDownHandler
             return;
         }
         if (boton != null && !boton.interactable) return;
+        if (gestor == null) gestor = Object.FindFirstObjectByType<GestorTurnos>();
         if (gestor != null)
         {
+            if (gestor.EsControladoPorIA(jugadorDueno)) return;
             if (gestor.fase < 1 || gestor.fase > 2) return;
             if (gestor.GetTurnoActual() != jugadorDueno) return;
             if (!gestor.PuedeUsarCarta(jugadorDueno, faccion))
@@ -171,6 +173,15 @@ public class CartaSeleccion : MonoBehaviour, IPointerDownHandler
         return true;
     }
 
+    // OFFLINE IA: coloca el héroe automáticamente en la primera casilla libre del Jugador 2.
+    public bool ColocarPorIA()
+    {
+        if (usada) return false;
+        if (!SpawnsHeroe()) return false;
+        MarcarComoUsada();
+        return true;
+    }
+
     // casillaForzada >= 0: sólo se usa esa casilla (modo online). -1: la primera libre (juego local, como siempre).
     bool SpawnsHeroe(int casillaForzada = -1)
     {
@@ -209,6 +220,7 @@ public class CartaSeleccion : MonoBehaviour, IPointerDownHandler
             p.ataque = ataque;
             p.faccion = faccion;
             p.indiceCasilla = i;
+            p.ActualizarBarra();
         }
 
             // LAB13: el "tutorial" de este juego termina cuando el Player 1 arma su primer escuadrón

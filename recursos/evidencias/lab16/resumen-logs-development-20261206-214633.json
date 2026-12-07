@@ -1,0 +1,207 @@
+{
+    "paso":  1,
+    "ambito":  "Exportacion y clasificacion de logs de Cloud Code",
+    "ambiente":  "development",
+    "proyecto":  "5906c36b-06d8-410b-91be-cf367616022a",
+    "desde":  "now-30d",
+    "hasta":  "now",
+    "fechaUtc":  "2026-12-07T02:47:00.6414620Z",
+    "paginas":  5,
+    "totalInformado":  0,
+    "total":  468,
+    "porSeveridad":  [
+                         {
+                             "severidad":  "INFO",
+                             "cantidad":  456
+                         },
+                         {
+                             "severidad":  "ERROR",
+                             "cantidad":  12
+                         }
+                     ],
+    "topFirmas":  [
+                      {
+                          "firma":  "operacion=\"\"EstadoInicial\"\" id=\"\"\u003chex\u003e\"\" resultado=\"\"ok\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  176,
+                          "primera":  "2026-12-06T22:20:16.907Z",
+                          "ultima":  "2026-12-07T02:46:18.632Z",
+                          "ejemplo":  "operacion=\"\"EstadoInicial\"\" id=\"\"d032de8084b5478692042f1f4b67a26b\"\" resultado=\"\"ok\"\" duracionMs=86 lecturas=1 lecturasCloudSave=1 lecturasRemoteConfig=0 escrituras=1"
+                      },
+                      {
+                          "firma":  "operacion=\"\"ComprarHeroe\"\" id=\"\"\u003chex\u003e\"\" resultado=\"\"ok\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  143,
+                          "primera":  "2026-12-06T22:20:24.928Z",
+                          "ultima":  "2026-12-07T02:46:19.042Z",
+                          "ejemplo":  "operacion=\"\"ComprarHeroe\"\" id=\"\"2d6e8947343647ceafbc72181aecc43d\"\" resultado=\"\"ok\"\" duracionMs=75 lecturas=3 lecturasCloudSave=2 lecturasRemoteConfig=1 escrituras=1"
+                      },
+                      {
+                          "firma":  "operacion=\"\"ComprarHeroe\"\" id=\"\"\u003chex\u003e\"\" resultado=\"\"rechazada\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  46,
+                          "primera":  "2026-11-24T05:19:30.148Z",
+                          "ultima":  "2026-12-07T02:38:33.71Z",
+                          "ejemplo":  "operacion=\"\"ComprarHeroe\"\" id=\"\"2f8899a26068455db0da9cc6513e33f5\"\" resultado=\"\"rechazada\"\" duracionMs=11 lecturas=0 lecturasCloudSave=0 lecturasRemoteConfig=0 escrituras=0"
+                      },
+                      {
+                          "firma":  "operacion=\"\"ResolverCombate\"\" id=\"\"\u003chex\u003e\"\" resultado=\"\"ok\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  42,
+                          "primera":  "2026-12-06T22:20:27.433Z",
+                          "ultima":  "2026-12-07T01:01:59.546Z",
+                          "ejemplo":  "operacion=\"\"ResolverCombate\"\" id=\"\"22367de41775494cad97a3e02a10904b\"\" resultado=\"\"ok\"\" duracionMs=157 lecturas=4 lecturasCloudSave=2 lecturasRemoteConfig=2 escrituras=2"
+                      },
+                      {
+                          "firma":  "operacion=\"\"ResolverCombate\"\" id=\"\"\u003chex\u003e\"\" resultado=\"\"rechazada\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  27,
+                          "primera":  "2026-11-24T05:19:33.353Z",
+                          "ultima":  "2026-12-06T22:26:55.212Z",
+                          "ejemplo":  "operacion=\"\"ResolverCombate\"\" id=\"\"95eb4b3429674e2bbabdfdf0d3053074\"\" resultado=\"\"rechazada\"\" duracionMs=92 lecturas=4 lecturasCloudSave=2 lecturasRemoteConfig=2 escrituras=0"
+                      },
+                      {
+                          "firma":  "operacion=\"\"HoraDelServidor\"\" id=\"\"-\"\" resultado=\"\"ok\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  8,
+                          "primera":  "2026-11-24T05:19:29.54Z",
+                          "ultima":  "2026-12-06T22:18:38.709Z",
+                          "ejemplo":  "operacion=\"\"HoraDelServidor\"\" id=\"\"-\"\" resultado=\"\"ok\"\" duracionMs=0 lecturas=0 lecturasCloudSave=0 lecturasRemoteConfig=0 escrituras=0"
+                      },
+                      {
+                          "firma":  "Unhandled exception in module QuizzerMatch | PartidaException | Código de partida no válido.",
+                          "cantidad":  4,
+                          "primera":  "2026-11-25T04:11:12.195Z",
+                          "ultima":  "2026-12-06T23:01:26.91Z",
+                          "ejemplo":  "Unhandled exception in module QuizzerMatch"
+                      },
+                      {
+                          "firma":  "operacion=\"\"BuscarRival\"\" id=\"\"-\"\" resultado=\"\"error\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  3,
+                          "primera":  "2026-11-24T05:19:30.461Z",
+                          "ultima":  "2026-11-24T05:30:01.422Z",
+                          "ejemplo":  "operacion=\"\"BuscarRival\"\" id=\"\"-\"\" resultado=\"\"error\"\" duracionMs=27 lecturas=0 lecturasCloudSave=0 lecturasRemoteConfig=0 escrituras=0"
+                      },
+                      {
+                          "firma":  "Unhandled exception in module Tienda | ApiException | Bad Request",
+                          "cantidad":  3,
+                          "primera":  "2026-11-24T05:19:30.466Z",
+                          "ultima":  "2026-11-24T05:30:01.423Z",
+                          "ejemplo":  "Unhandled exception in module Tienda"
+                      },
+                      {
+                          "firma":  "Fallo en BuscarRival: \" at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response) at Unity.Services.CloudCode.Shared.HttpA... | Unity.Services.CloudCode.Shared.ApiException | Bad Request",
+                          "cantidad":  3,
+                          "primera":  "2026-11-24T05:19:30.461Z",
+                          "ultima":  "2026-11-24T05:30:01.422Z",
+                          "ejemplo":  "Fallo en BuscarRival: \"   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)\n   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)\n   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)\n   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 94\n   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 51\""
+                      },
+                      {
+                          "firma":  "operacion=\"\"BuscarRival\"\" id=\"\"-\"\" resultado=\"\"ok\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  3,
+                          "primera":  "2026-11-24T05:34:59.149Z",
+                          "ultima":  "2026-12-06T22:18:31.01Z",
+                          "ejemplo":  "operacion=\"\"BuscarRival\"\" id=\"\"-\"\" resultado=\"\"ok\"\" duracionMs=8 lecturas=0 lecturasCloudSave=0 lecturasRemoteConfig=0 escrituras=0"
+                      },
+                      {
+                          "firma":  "operacion=\"\"EstadoInicial\"\" id=\"\"-\"\" resultado=\"\"ok\"\" duracionMs=\u003cn\u003e lecturas=\u003cn\u003e lecturasCloudSave=\u003cn\u003e lecturasRemoteConfig=\u003cn\u003e escrituras=\u003cn\u003e",
+                          "cantidad":  2,
+                          "primera":  "2026-12-07T02:38:30.484Z",
+                          "ultima":  "2026-12-07T02:46:11.321Z",
+                          "ejemplo":  "operacion=\"\"EstadoInicial\"\" id=\"\"-\"\" resultado=\"\"ok\"\" duracionMs=91 lecturas=1 lecturasCloudSave=1 lecturasRemoteConfig=0 escrituras=1"
+                      }
+                  ],
+    "errores":  [
+                    {
+                        "Timestamp":  "2026-12-06T23:01:26.91Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module QuizzerMatch",
+                        "ExceptionType":  "PartidaException",
+                        "ExceptionMessage":  "Código de partida no válido.",
+                        "Firma":  "Unhandled exception in module QuizzerMatch | PartidaException | Código de partida no válido."
+                    },
+                    {
+                        "Timestamp":  "2026-12-06T23:01:25.333Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module QuizzerMatch",
+                        "ExceptionType":  "PartidaException",
+                        "ExceptionMessage":  "Código de partida no válido.",
+                        "Firma":  "Unhandled exception in module QuizzerMatch | PartidaException | Código de partida no válido."
+                    },
+                    {
+                        "Timestamp":  "2026-12-06T22:54:14.077Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module QuizzerMatch",
+                        "ExceptionType":  "PartidaException",
+                        "ExceptionMessage":  "Código de partida no válido.",
+                        "Firma":  "Unhandled exception in module QuizzerMatch | PartidaException | Código de partida no válido."
+                    },
+                    {
+                        "Timestamp":  "2026-11-25T04:11:12.195Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module QuizzerMatch",
+                        "ExceptionType":  "PartidaException",
+                        "ExceptionMessage":  "Código de partida no válido.",
+                        "Firma":  "Unhandled exception in module QuizzerMatch | PartidaException | Código de partida no válido."
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:39:36.945Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module Tienda",
+                        "ExceptionType":  "KeyNotFoundException",
+                        "ExceptionMessage":  "The given key \u0027entorno_real\u0027 was not present in the dictionary.",
+                        "Firma":  "Unhandled exception in module Tienda | KeyNotFoundException | The given key \u0027entorno_real\u0027 was not present in the dictionary."
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:39:36.94Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Fallo en ForzarErrorPrueba: \"   at Tienda.Funciones.ForzarErrorPrueba(IExecutionContext context, String motivo) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 740\"",
+                        "ExceptionType":  "System.Collections.Generic.KeyNotFoundException",
+                        "ExceptionMessage":  "The given key \u0027entorno_real\u0027 was not present in the dictionary.",
+                        "Firma":  "Fallo en ForzarErrorPrueba: \" at Tienda.Funciones.ForzarErrorPrueba(IExecutionContext context, String motivo) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funci... | System.Collections.Generic.KeyNotFoundException | The given key \u0027entorno_real\u0027 was not present in the dictionary."
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:30:01.423Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module Tienda",
+                        "ExceptionType":  "ApiException",
+                        "ExceptionMessage":  "Bad Request",
+                        "Firma":  "Unhandled exception in module Tienda | ApiException | Bad Request"
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:30:01.422Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Fallo en BuscarRival: \"   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)\n   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)\n   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)\n   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 94\n   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 51\"",
+                        "ExceptionType":  "Unity.Services.CloudCode.Shared.ApiException",
+                        "ExceptionMessage":  "Bad Request",
+                        "Firma":  "Fallo en BuscarRival: \" at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response) at Unity.Services.CloudCode.Shared.HttpA... | Unity.Services.CloudCode.Shared.ApiException | Bad Request"
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:22:52.315Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module Tienda",
+                        "ExceptionType":  "ApiException",
+                        "ExceptionMessage":  "Bad Request",
+                        "Firma":  "Unhandled exception in module Tienda | ApiException | Bad Request"
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:22:52.314Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Fallo en BuscarRival: \"   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)\n   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)\n   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)\n   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 94\n   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 51\"",
+                        "ExceptionType":  "Unity.Services.CloudCode.Shared.ApiException",
+                        "ExceptionMessage":  "Bad Request",
+                        "Firma":  "Fallo en BuscarRival: \" at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response) at Unity.Services.CloudCode.Shared.HttpA... | Unity.Services.CloudCode.Shared.ApiException | Bad Request"
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:19:30.466Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Unhandled exception in module Tienda",
+                        "ExceptionType":  "ApiException",
+                        "ExceptionMessage":  "Bad Request",
+                        "Firma":  "Unhandled exception in module Tienda | ApiException | Bad Request"
+                    },
+                    {
+                        "Timestamp":  "2026-11-24T05:19:30.461Z",
+                        "Severity":  "ERROR",
+                        "Body":  "Fallo en BuscarRival: \"   at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response)\n   at Unity.Services.CloudCode.Shared.HttpApiClient.SendAsync[T](String path, HttpMethod method, ApiRequestOptions options, IApiConfiguration configuration, CancellationToken cancellationToken)\n   at Unity.Services.CloudSave.Api.CloudSaveDataApi.QueryPublicPlayerDataAsync(IExecutionContext executionContext, String accessToken, String projectId, QueryIndexBody queryIndexBody, CancellationToken cancellationToken)\n   at Tienda.Funciones.BuscarRivalInterno(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, ContadorOperacion contador) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 94\n   at Tienda.Funciones.BuscarRival(IExecutionContext context, IGameApiClient api, BuscarRivalRequest req, String idOperacion) in C:\\Users\\USER\\Desktop\\Quizzerttack\\Tienda\\Funciones.cs:line 51\"",
+                        "ExceptionType":  "Unity.Services.CloudCode.Shared.ApiException",
+                        "ExceptionMessage":  "Bad Request",
+                        "Firma":  "Fallo en BuscarRival: \" at Unity.Services.CloudCode.Shared.HttpApiClient.ToApiResponse[T](HttpResponseMessage response) at Unity.Services.CloudCode.Shared.HttpA... | Unity.Services.CloudCode.Shared.ApiException | Bad Request"
+                    }
+                ],
+    "errorPagina":  ""
+}

@@ -3,7 +3,7 @@
 > Relacionado: [[Avances del juego]] · [[Sistemas]] · [[Lab08-Combate]] · [[Lab11-Ranking]] · [[CloudSave-CloudCode]]
 
 **Tema:** dos jugadores conectados juegan la misma partida del GDD, turno a turno, con Cloud Code como única autoridad y push para avisar al rival.
-**Fecha:** estado verificado el 2026-11-05 · **Módulo:** `QuizzerMatch` (C# / net6.0) · **Cliente:** `Assets/Scripts/Online/Partida/`
+**Fecha:** estado verificado el 2026-11-05 · actualizado el 2026-12-01 · **Módulo:** `QuizzerMatch` (C# / net6.0) · **Cliente:** `Assets/Scripts/Online/Partida/`
 
 La regla en una frase: **el cliente pide, Cloud Code decide** — el cliente manda intenciones (`PlayMove`) y dibuja la `VistaPartida` que recibe; nunca calcula reglas ni ve la mano del rival.
 
@@ -21,7 +21,7 @@ La regla en una frase: **el cliente pide, Cloud Code decide** — el cliente man
 | Persistencia | `Project/RepositorioCloudSave.cs` | Cloud Save *custom data* **privado** con write lock (choque = `conflicto`). |
 | Push | `Project/NotificadorPush.cs` | `SendPlayerMessageAsync` al rival con cuerpo mínimo `{type, matchId}`. |
 | Pruebas | `PartidaOnline/TestProject/` | **61** pruebas (reglas, replay, idempotencia, plazos, información oculta, contrato, partidas completas). |
-| Cliente | `Assets/Scripts/Online/Partida/` | `PartidaDto` (contrato), `PartidaOnlineService` (llamadas + requestId + handshake + push), `PanelPartidaOnline` (panel F7). |
+| Cliente | `Assets/Scripts/Online/Partida/` | `PartidaDto` (contrato), `PartidaOnlineService` (llamadas + requestId + handshake + push), `PanelPartidaOnline` (sala/lobby F7), `EscenaOnline` + `ModoOnline` (pintan la vista del servidor en la escena real). |
 
 ## 1. Las 5 funciones y sus parámetros (lo que hay desplegado)
 
@@ -61,6 +61,14 @@ La regla en una frase: **el cliente pide, Cloud Code decide** — el cliente man
 
 **Qué mirar en la consola:** `[Partida][push] match_updated {"type":"match_updated","matchId":"..."}`. Si el rival se entera en 1–2 s, es push; si tarda ~10 s y **no** hay esa línea, es el sondeo de respaldo (no es lo mismo, y hay que decirlo).
 
+### 3.1 Entrada desde el juego y escena real (2026-12-01)
+
+- **Jugar Online** (menú) pone `SelectorMazoBatalla.EntrarEnModoLocal = false` y `PanelPartidaOnline.PrepararEntradaDesdeMenu()`; si no hay sesión, manda a `Lab01-Autenticacion`. La sala se abre en `campo de batalla` y la búsqueda empieza con **Buscar rival** (manual, deja cambiar perfil antes).
+- **Jugar** → pantalla **CAMPO DE BATALLA** → **Jugar contra un jugador online**: `PrepararEntradaOnlineDesdeBatalla()` recarga la escena sin modo local y **busca rival automáticamente**.
+- Cuando la vista llega a `EnJuego`, `PanelPartidaOnline` llama a `EscenaOnline.Activar()`: se silencian `GestorTurnos`, `Temporizador` y `MonedaInicial`, se preparan las manos con `MazoFaccion.PrepararManosOnline(MiFaccion, RivalFaccion)` y la escena real dibuja la vista del servidor. La sala F7 queda oculta.
+- **Cambiar perfil** ahora cancela la búsqueda (`CancelQuickMatch`) antes de `Olvidar()` y volver a iniciar sesión, para no dejar una cola huérfana.
+- **Protocolo 3** en `Core/GameProtocol.cs` y `PartidaDto.cs`. Development está en v3; production sigue en v1 (mensaje “cliente 3, servidor 1”).
+
 ## 4. Diseño que conviene recordar
 
 - **Estado = lista de jugadas.** Una jugada rechazada no se anota; lo guardado sólo crece. Cambiar las reglas o el catálogo obliga a **subir `GameProtocol.Version` en las dos mitades** (`Core/GameProtocol.cs` y `PartidaDto.cs`) o el replay daría otro resultado.
@@ -76,9 +84,12 @@ La regla en una frase: **el cliente pide, Cloud Code decide** — el cliente man
 - [x] Cliente compila en Unity con `UGS_ON`: **0 errores, 0 avisos** en `Assets/Scripts/Online/Partida/` (compilación *batchmode* del Editor, 2026-11-05) y los tres `.meta` versionados.
 - [x] Módulo **desplegado**: `HasError: false`, 5 funciones con sus parámetros.
 - [x] `dotnet test PartidaOnline/TestProject` → **61/61** · `dotnet build Project/QuizzerMatch.csproj` → 0 avisos, 0 errores.
+- [x] **Protocolo 3** desplegado en `development`; entrada desde `campo de batalla` y `EscenaOnline` en la escena real (2026-12-01).
+- [ ] Desplegar el **protocolo 3** en `production` (hoy sigue en v1).
+- [ ] Pruebas actuales: **69 OK, 2 fallan y 1 omitida** (2026-12-01). Fallan `Lados_CadaJugadorUsaLaManoDeSuFaccion_ConUnMensajeSiNoSePuede` e `Intimidar_BajaElAtaqueDelEnemigoDelCarril`.
 - [ ] **Push con dos Editores** (actividad 8): sin verificar. Es lo único que no se puede hacer con un solo Editor.
 - [ ] Actividades 5–7 y 10–13 de `docs/PRUEBAS.md`: handshake, una partida jugada, rechazos, reconexión, plazos, información oculta, trampas.
-- [ ] Sustituir el panel IMGUI por la escena real (`GestorTurnos`, `CartaSeleccion`, `Peleador` pintando la `VistaPartidaDto`).
+- [x] Escena real conectada: `EscenaOnline` pinta la `VistaPartidaDto` con `GestorTurnos`, `CartaSeleccion` y `Peleador`; el panel F7 queda como sala/lobby (2026-12-01).
 - [ ] Un solo Core de reglas compartido con el juego de Unity (hoy el Core lo comparten el módulo y las pruebas, no el cliente).
 
 ## 6. Reporte del issue #2

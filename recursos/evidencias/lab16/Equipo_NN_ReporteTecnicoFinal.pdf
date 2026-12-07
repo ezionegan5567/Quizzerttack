@@ -1,0 +1,810 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2909 >>
+stream
+0.070 0.200 0.420 rg 0.00 631.89 595.28 210.00 re f
+BT /F2 25.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 48.00 761.89 Tm (REPORTE TÉCNICO FINAL) Tj ET
+BT /F1 13.00 Tf 0.820 0.900 1.000 rg 1 0 0 1 48.00 733.89 Tm (Auditoría de seguridad, escalabilidad y resiliencia) Tj ET
+BT /F1 11.00 Tf 0.650 0.800 0.950 rg 1 0 0 1 48.00 705.89 Tm (Laboratorio 16 · QuizzerTack) Tj ET
+BT /F2 13.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 591.89 Tm (Equipo: NN) Tj ET
+BT /F1 11.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 573.89 Tm (Integrante: Alexander Villena) Tj ET
+BT /F1 11.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 557.89 Tm (Fecha: 06/12/2026) Tj ET
+BT /F1 10.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 541.89 Tm (Escena de trabajo: Assets/Scenes/pruebas de tareas.unity) Tj ET
+1.000 0.970 0.860 rg 48.00 469.55 499.28 48.34 re f
+0.850 0.580 0.050 rg 48.00 469.55 3.00 48.34 re f
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 508.89 Tm (Alcance: development fue el entorno de prueba; production no se modificó. Este informe usa la evidencia) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 496.11 Tm (real exportada del proyecto \(468 logs en 30 días, 12 errores\) y distingue los datos de la guía de los del) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 483.33 Tm (sistema desplegado.) Tj ET
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 445.55 Tm (Contenido) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 430.55 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 430.55 Tm (Resumen ejecutivo y método.) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 415.49 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 415.49 Tm (Evidencia de logs y errores recurrentes \(pasos 1–2\).) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 400.42 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 400.42 Tm (Secretos, parámetros y escrituras con el token del jugador \(pasos 3–4\).) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 385.36 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 385.36 Tm (Roles, rotación de claves y arquitectura desplegada \(pasos 5–6\).) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 370.29 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 370.29 Tm (Diagrama actualizado y decisiones \(paso 7\).) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 355.23 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 355.23 Tm (Seguridad, escalabilidad y resiliencia \(paso 8\).) Tj ET
+BT /F2 10.20 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 340.17 Tm (•) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 340.17 Tm (Presentación, demo y entrega \(pasos 9–10\).) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 9014 >>
+stream
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 787.89 Tm (1. Resumen ejecutivo) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 780.89 m 547.28 780.89 l S
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 766.89 Tm (La auditoría confirma que la separación cliente/servidor es correcta: el cliente no puede escribir las) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 753.68 Tm (llaves protegidas, no decide el resultado del combate y los parámetros extra no alteran el precio. También) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 740.48 Tm (deja tres hallazgos concretos: el servidor no limita idOperacion a 64 caracteres, production está) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 727.27 Tm (desactualizada respecto a development y el id gigante se refleja en la respuesta. Ninguno de los tres se) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 714.07 Tm (corrigió en production: el laboratorio se mantuvo en modo auditoría.) Tj ET
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 694.86 Tm (Hallazgos principales) Tj ET
+BT /F2 10.10 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 679.86 Tm (•) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 679.86 Tm (Secretos hardcodeados: 0 críticos, 0 altos y 0 tokens en URLs en 154 archivos \(25742 líneas\). Los) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 666.94 Tm (ProjectId son identificadores públicos, no credenciales.) Tj ET
+BT /F2 10.10 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 652.02 Tm (•) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 652.02 Tm (Escritura protegida con el token del jugador: HTTP 401. La misma llave en default: HTTP 200, pero el) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 639.09 Tm (servidor siguió leyendo 500 ORO y 0 héroes.) Tj ET
+BT /F2 10.10 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 624.17 Tm (•) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 624.17 Tm (Parámetros: el cliente valida 1–64; el servidor aceptó idOperacion de 65 y 100.000 caracteres. Los ids) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 611.25 Tm (gigantes no produjeron estado, pero el de 100.000 se reflejó en la respuesta.) Tj ET
+BT /F2 10.10 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 596.33 Tm (•) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 596.33 Tm (Errores: 12 líneas de ERROR en 468 logs de development en 30 días; production no registró tráfico \(0) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 583.41 Tm (logs\).) Tj ET
+BT /F2 10.10 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 568.48 Tm (•) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 568.48 Tm (Deriva: Tienda 11 endpoints en production vs 14 en development; QuizzerMatch 5 vs 8.) Tj ET
+BT /F2 10.10 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 553.56 Tm (•) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 553.56 Tm (Escalabilidad y resiliencia: 10.000 de oro en 54 llamadas, 314 operaciones concurrentes y p95 de 1.200) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 540.64 Tm (ms; con 2.000 ms de latencia y 30 % de pérdida, hasta 10 intentos sin duplicados.) Tj ET
+1.000 0.970 0.860 rg 48.00 492.73 499.28 34.99 re f
+0.850 0.580 0.050 rg 48.00 492.73 3.00 34.99 re f
+BT /F1 8.80 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 518.72 Tm (Decisión de alcance: no se cambió el backend, la configuración remota ni production. Los hallazgos se) Tj ET
+BT /F1 8.80 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 506.22 Tm (documentan con una recomendación lista para aplicar en una entrega posterior.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 478.73 Tm (2. Método y alcance) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 471.73 m 547.28 471.73 l S
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 457.73 Tm (Se trabajó sobre la escena pruebas de tareas. La evidencia se generó con scripts reproducibles:) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 444.52 Tm (exportación de Observability por CLI, auditoría de escrituras y parámetros por HTTP con el token de un) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 431.31 Tm (jugador anónimo nuevo, análisis estático de secretos, inventario del backend por CLI y pruebas funcionales) Tj ET
+BT /F1 9.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 418.11 Tm (de las vistas. Los tokens nunca se guardaron en disco.) Tj ET
+0.900 0.940 0.980 rg 48.00 385.90 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 392.65 Tm (Frente) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 144.81 392.65 Tm (Herramienta) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 300.84 392.65 Tm (Qué demuestra) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 375.65 Tm (Logs) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 144.81 375.65 Tm (exportar-logs-lab16.ps1) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 300.84 375.65 Tm (Conteo por severidad, firmas recurrentes y errores) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 368.90 m 547.28 368.90 l S
+0.975 0.980 0.990 rg 48.00 351.90 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 358.65 Tm (Secretos) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 144.81 358.65 Tm (auditar_secretos.py) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 300.84 358.65 Tm (0 credenciales en el código activo) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 351.90 m 547.28 351.90 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 341.65 Tm (Parámetros) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 144.81 341.65 Tm (probar_parametros.py) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 300.84 341.65 Tm (Límites del contrato y parámetros extra) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 334.90 m 547.28 334.90 l S
+0.975 0.980 0.990 rg 48.00 317.90 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 324.65 Tm (Escrituras) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 144.81 324.65 Tm (auditar_escrituras.py) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 300.84 324.65 Tm (401 protegido, 200 público, estado intacto) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 317.90 m 547.28 317.90 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 307.65 Tm (Arquitectura) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 144.81 307.65 Tm (inventario-lab16.ps1) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 300.84 307.65 Tm (Endpoints, índices, tablas y políticas reales) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 300.90 m 547.28 300.90 l S
+0.975 0.980 0.990 rg 48.00 283.90 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 290.65 Tm (Entrega) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 144.81 290.65 Tm (generar_entregables.py) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 300.84 290.65 Tm (Diagrama, PDF y presentación desde la evidencia) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 283.90 m 547.28 283.90 l S
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 275.90 Tm (Limitaciones: production no tiene logs de Observability en el rango consultado; el CLI de Hub no tiene permiso) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 263.26 Tm (para exportar Remote Config \(401\), así que las llaves se documentan desde el código. La guía del laboratorio) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 250.63 Tm (menciona 254 registros y 16 errores del 17–29 de septiembre; esos números no coinciden con este proyecto y no) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 237.99 Tm (se usaron como evidencia propia.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 217.35 Tm (3. Paso 1 · Evidencia de logs) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 210.35 m 547.28 210.35 l S
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 196.35 Tm (El Dashboard no ofrece un botón de exportación. Se usó el CLI oficial \(ugs observability logs list\) con) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 183.29 Tm (paginación de 100 en 100. En development se leyeron 468 registros en 30 días; en production, 0. La consulta) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 170.22 Tm (es de solo lectura.) Tj ET
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 151.16 Tm (Registros por severidad \(development\)) Tj ET
+0.900 0.940 0.980 rg 48.00 119.16 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 125.90 Tm (Severidad) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 384.05 125.90 Tm (Cantidad) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 108.90 Tm (INFO) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 384.05 108.90 Tm (456) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 102.16 m 547.28 102.16 l S
+0.975 0.980 0.990 rg 48.00 85.16 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 91.90 Tm (ERROR) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 384.05 91.90 Tm (12) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 85.16 m 547.28 85.16 l S
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 9595 >>
+stream
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 789.89 Tm (Firmas más frecuentes) Tj ET
+0.900 0.940 0.980 rg 48.00 757.89 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 764.63 Tm (Cantidad) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 131.73 764.63 Tm (Firma normalizada) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 747.63 Tm (176) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 747.63 Tm (operacion=""EstadoInicial"" id=""<hex>"" resultado=""ok"" duracionMs=<n> lecturas=<n>) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 737.03 Tm (lecturasCloudSave=<n> l…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 730.29 m 547.28 730.29 l S
+0.975 0.980 0.990 rg 48.00 702.69 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 720.03 Tm (143) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 720.03 Tm (operacion=""ComprarHeroe"" id=""<hex>"" resultado=""ok"" duracionMs=<n> lecturas=<n>) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 709.43 Tm (lecturasCloudSave=<n> le…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 702.69 m 547.28 702.69 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 692.43 Tm (46) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 692.43 Tm (operacion=""ComprarHeroe"" id=""<hex>"" resultado=""rechazada"" duracionMs=<n> lecturas=<n>) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 681.83 Tm (lecturasCloudSave…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 675.09 m 547.28 675.09 l S
+0.975 0.980 0.990 rg 48.00 647.49 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 664.83 Tm (42) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 664.83 Tm (operacion=""ResolverCombate"" id=""<hex>"" resultado=""ok"" duracionMs=<n> lecturas=<n>) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 654.23 Tm (lecturasCloudSave=<n>…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 647.49 m 547.28 647.49 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 637.23 Tm (27) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 637.23 Tm (operacion=""ResolverCombate"" id=""<hex>"" resultado=""rechazada"" duracionMs=<n> lecturas=<n>) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 626.63 Tm (lecturasCloudS…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 619.89 m 547.28 619.89 l S
+0.975 0.980 0.990 rg 48.00 592.29 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 609.63 Tm (8) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 609.63 Tm (operacion=""HoraDelServidor"" id=""-"" resultado=""ok"" duracionMs=<n> lecturas=<n>) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 131.73 599.03 Tm (lecturasCloudSave=<n> lec…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 592.29 m 547.28 592.29 l S
+1.000 0.970 0.860 rg 48.00 540.08 499.28 46.21 re f
+0.850 0.580 0.050 rg 48.00 540.08 3.00 46.21 re f
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 577.29 Tm (Los 12 errores se agrupan en tres familias: código de partida inválido en QuizzerMatch \(validación repetida) Tj ET
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 565.22 Tm (como ERROR\), fallo 400 de Cloud Save al buscar rival \(índice\) y una prueba intencional de error \(entorno_real\).) Tj ET
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 553.15 Tm (La primera familia es la más frecuente.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 526.08 Tm (4. Paso 2 · Errores recurrentes y correcciones) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 519.08 m 547.28 519.08 l S
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 505.08 Tm (La guía esperaba un 400 de Remote Config en VistaEvento y un 511 de leaderboard en VistaTemporada. En este) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 492.02 Tm (proyecto esos dos síntomas ya no aparecen: las dos vistas respondieron 200 en cinco ejecuciones) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 478.95 Tm (consecutivas. El error recurrente real fue el 400 de Cloud Save en BuscarRival, que ahora responde 200 con) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 465.89 Tm (el índice nivel_1 listo.) Tj ET
+0.900 0.940 0.980 rg 48.00 433.82 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 440.57 Tm (Síntoma) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 158.19 440.57 Tm (Antes) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 272.31 440.57 Tm (Después \(evidencia\)) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 414.96 440.57 Tm (Decisión) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 423.57 Tm (BuscarRival · Cloud) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 412.97 Tm (Save) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 158.19 423.57 Tm (400 Bad Request · 3) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 158.19 412.97 Tm (operaciones \(6 líneas\)) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 272.31 423.57 Tm (200 · 5 consultas · False) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 272.31 412.97 Tm (rivales · 499-499 ms) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 423.57 Tm (Índice público nivel_1 listo) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 406.22 m 547.28 406.22 l S
+0.975 0.980 0.990 rg 48.00 378.62 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 395.97 Tm (VistaEvento · Remote) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 385.37 Tm (Config) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 158.19 395.97 Tm (400 en la guía) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 272.31 395.97 Tm (200 · 347-431 ms · 5/5) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 395.97 Tm (Lectura con token de servicio) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 385.37 Tm (y fallback) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 378.62 m 547.28 378.62 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 368.37 Tm (VistaTemporada ·) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 357.77 Tm (Leaderboard) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 158.19 368.37 Tm (511 en la guía) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 272.31 368.37 Tm (200 · 403-476 ms · 5/5) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 368.37 Tm (Tabla y cierre leídos con) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 357.77 Tm (token de servicio) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 351.02 m 547.28 351.02 l S
+0.975 0.980 0.990 rg 48.00 323.42 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 340.77 Tm (QuizzerMatch · código) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 330.17 Tm (inválido) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 158.19 340.77 Tm (4 líneas ERROR) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 272.31 340.77 Tm (422 controlado · «Código de) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 272.31 330.17 Tm (partida no válido.») Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 340.77 Tm (Registrar como advertencia, no) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 414.96 330.17 Tm (como fallo) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 323.42 m 547.28 323.42 l S
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 315.42 Tm (Medición real \(development\): BuscarRival 499-499 ms con 5 consultas al índice y 0 rivales; VistaEvento) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 302.64 Tm (347-431 ms y VistaTemporada 403-476 ms, 5/5 respuestas 200. El código de partida inválido se rechaza con HTTP) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 289.86 Tm (422 \(«Código de partida no válido.»\): es una validación correcta, pero se registra como ERROR y genera ruido.) Tj ET
+1.000 0.970 0.860 rg 48.00 231.30 499.28 45.78 re f
+0.850 0.580 0.050 rg 48.00 231.30 3.00 45.78 re f
+BT /F1 8.40 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 268.08 Tm (Hallazgo de contrato: si el DTO de BuscarRival viaja aplanado, el binder deja req=null y el servidor responde) Tj ET
+BT /F1 8.40 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 256.16 Tm (422 con «Object reference not set to an instance of an object.» en vez de un 400 de validación. El cliente del) Tj ET
+BT /F1 8.40 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 244.23 Tm (juego ya envía el DTO anidado; conviene blindar el servidor.) Tj ET
+1.000 0.970 0.860 rg 48.00 191.16 499.28 34.14 re f
+0.850 0.580 0.050 rg 48.00 191.16 3.00 34.14 re f
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 216.30 Tm (No se tocó production. La corrección del índice y la lectura con token de servicio ya estaban desplegadas en) Tj ET
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 204.23 Tm (development; el valor de esta fase es la verificación y la evidencia antes/después.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 177.16 Tm (5. Paso 3 · Secretos y parámetros) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 170.16 m 547.28 170.16 l S
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 152.16 Tm (Auditoría de secretos) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 137.16 Tm (Se analizaron 154 archivos y 25742 líneas del servidor, el cliente, los scripts y la configuración.) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 124.24 Tm (Resultado: 0 críticos, 0 altos, 0 tokens en URLs. No hay claves privadas, JWT literales ni contraseñas. Los) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 111.32 Tm (ProjectId y los tokens inyectados por Cloud Code son informativos.) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 11411 >>
+stream
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 789.89 Tm (Validación de parámetros) Tj ET
+0.900 0.940 0.980 rg 48.00 757.89 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 764.63 Tm (Caso) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 254.03 764.63 Tm (HTTP) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 316.44 764.63 Tm (Aceptado) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 378.85 764.63 Tm (Detalle) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 747.63 Tm (idOperacion de 0 caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 747.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 747.63 Tm (sí) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 747.63 Tm (Estado inicial creado \(500 ORO\).) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 740.89 m 547.28 740.89 l S
+0.975 0.980 0.990 rg 48.00 723.89 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 730.63 Tm (idOperacion de 1 caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 730.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 730.63 Tm (sí) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 730.63 Tm (Estado inicial creado \(500 ORO\).) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 723.89 m 547.28 723.89 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 713.63 Tm (idOperacion de 64 caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 713.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 713.63 Tm (sí) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 713.63 Tm (Estado inicial creado \(500 ORO\).) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 706.89 m 547.28 706.89 l S
+0.975 0.980 0.990 rg 48.00 689.89 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 696.63 Tm (idOperacion de 65 caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 696.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 696.63 Tm (sí) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 696.63 Tm (Estado inicial creado \(500 ORO\).) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 689.89 m 547.28 689.89 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 679.63 Tm (idOperacion de 100000 caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 679.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 679.63 Tm (sí) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 679.63 Tm (Estado inicial creado \(500 ORO\).) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 672.89 m 547.28 672.89 l S
+0.975 0.980 0.990 rg 48.00 655.89 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 662.63 Tm (ComprarHeroe con idHeroe de 100.000 caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 662.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 662.63 Tm (no) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 662.63 Tm (<xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 655.89 m 547.28 655.89 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 645.63 Tm (DesbloquearNodo con idNodo de 100.000) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 635.03 Tm (caracteres) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 645.63 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 645.63 Tm (no) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 645.63 Tm (El nodo no existe.) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 628.29 m 547.28 628.29 l S
+0.975 0.980 0.990 rg 48.00 600.69 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 618.03 Tm (ComprarHeroe con parametros extra \(precio=0,) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 607.43 Tm (saldo=999999…) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 254.03 618.03 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 316.44 618.03 Tm (sí) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 378.85 618.03 Tm (Escudero comprado por 500. Saldo 0.) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 600.69 m 547.28 600.69 l S
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 592.69 Tm (Lectura: los ids gigantes no producen estado \(el héroe y el nodo no existen\), y los parámetros extra no) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 579.91 Tm (cambian el precio: el servidor cobró 500 y dejó el saldo en 0. El defecto está en idOperacion: el servidor) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 567.13 Tm (acepta 65 y 100.000 caracteres y los escribe en el log; un cliente podría inflar el tamaño de la respuesta y) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 554.35 Tm (del registro.) Tj ET
+1.000 0.970 0.860 rg 48.00 507.43 499.28 34.14 re f
+0.850 0.580 0.050 rg 48.00 507.43 3.00 34.14 re f
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 532.57 Tm (Recomendación \(no desplegada\): validar idOperacion con longitud 1–64 al inicio de cada endpoint y truncar el id) Tj ET
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 520.50 Tm (en Metricas.Registrar. El cliente del panel ya aplica la regla antes de enviar.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 493.43 Tm (6. Paso 4 · Escrituras con el token del jugador) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 486.43 m 547.28 486.43 l S
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 472.43 Tm (Se creó un jugador anónimo nuevo y se intentó escribir con su propio token. La tabla muestra el resultado) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 459.51 Tm (real; el estado del servidor se leyó antes y después con las llaves protegidas.) Tj ET
+0.900 0.940 0.980 rg 48.00 427.59 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 434.33 Tm (Prueba) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 389.42 434.33 Tm (HTTP) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 461.90 434.33 Tm (Veredicto) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 417.33 Tm (Escritura protegida de saldos) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 389.42 417.33 Tm (401) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 461.90 417.33 Tm (OK) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 410.59 m 547.28 410.59 l S
+0.975 0.980 0.990 rg 48.00 393.59 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 400.33 Tm (Escritura protegida de inventario) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 389.42 400.33 Tm (401) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 461.90 400.33 Tm (OK) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 393.59 m 547.28 393.59 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 383.33 Tm (Escritura default con llave 'saldos' \(misma llave, otra clase\)) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 389.42 383.33 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 461.90 383.33 Tm (OK) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 376.59 m 547.28 376.59 l S
+0.975 0.980 0.990 rg 48.00 359.59 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 366.33 Tm (Escritura publica de una llave de auditoria) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 389.42 366.33 Tm (200) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 461.90 366.33 Tm (OK) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 359.59 m 547.28 359.59 l S
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 351.59 Tm (Antes: ORO=500 y 0 héroes. Después de escribir saldos=999999 en default: ORO=500 y 0 héroes. La escritura) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 338.81 Tm (protegida devolvió 401 con «JWT validation failed. Untrusted issuer».) Tj ET
+1.000 0.970 0.860 rg 48.00 291.60 499.28 34.42 re f
+0.850 0.580 0.050 rg 48.00 291.60 3.00 34.42 re f
+BT /F1 8.60 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 317.03 Tm (Conclusión: el cliente puede escribir sus llaves públicas/default, pero el servidor no las usa para la) Tj ET
+BT /F1 8.60 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 304.81 Tm (economía. La frontera de confianza es la clase de acceso protegida, no el nombre de la llave.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 277.60 Tm (7. Paso 5 · Roles, permisos y rotación) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 270.60 m 547.28 270.60 l S
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 256.60 Tm (La política real del proyecto contiene una sola sentencia: DenyPlayerWriteLeaderboards \(Player, Write,) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 243.68 Tm (urn:ugs:leaderboards:/**\). No hay políticas por jugador. El servidor escribe el ranking con su token de) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 230.76 Tm (servicio; el cliente solo lee. Es el principio de mínimo privilegio aplicado a la tabla.) Tj ET
+0.900 0.940 0.980 rg 48.00 198.84 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 205.58 Tm (Rol) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 116.32 205.58 Tm (Puede) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 275.51 205.58 Tm (No puede) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 405.76 205.58 Tm (Uso) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 188.58 Tm (Owner) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 116.32 188.58 Tm (Todo el proyecto) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 275.51 188.58 Tm (—) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 405.76 188.58 Tm (Solo responsabilidad) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 405.76 177.98 Tm (legal/administrativa) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 171.24 m 547.28 171.24 l S
+0.975 0.980 0.990 rg 48.00 154.24 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 160.98 Tm (Manager) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 116.32 160.98 Tm (Servicios, entornos, despliegues) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 275.51 160.98 Tm (Cambiar la titularidad) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 405.76 160.98 Tm (CI/CD y operación) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 154.24 m 547.28 154.24 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 143.98 Tm (User) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 116.32 143.98 Tm (Desarrollo y pruebas en development) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 275.51 143.98 Tm (Producción) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 405.76 143.98 Tm (Programadores) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 137.24 m 547.28 137.24 l S
+0.975 0.980 0.990 rg 48.00 120.24 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 126.98 Tm (Guest) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 116.32 126.98 Tm (Lectura limitada) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 275.51 126.98 Tm (Escribir o desplegar) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 405.76 126.98 Tm (Revisores) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 120.24 m 547.28 120.24 l S
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 108.24 Tm (Rotación de una clave de servicio \(procedimiento\)) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 93.24 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 93.24 Tm (1. Crear la clave nueva en el Dashboard \(Service Account Keys\) sin borrar la anterior.) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 4) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 5693 >>
+stream
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 793.89 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 793.89 Tm (2. Guardarla en el gestor de secretos del CI; nunca en el repositorio ni en una escena.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 779.11 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 779.11 Tm (3. Desplegar y verificar con una llamada de solo lectura \(por ejemplo, listar módulos\).) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 764.33 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 764.33 Tm (4. Vigilar 401/403 durante la ventana de convivencia; si no hay errores, revocar la clave vieja.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 749.55 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 749.55 Tm (5. Rotar también las URLs firmadas y cualquier token pegado en documentación.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 734.77 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 734.77 Tm (6. Registrar fecha, responsable y evidencia en el inventario del laboratorio.) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 719.99 Tm (Una URL firmada de descarga de Cloud Code se ocultó del inventario: es una credencial temporal. La auditoría de) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 707.35 Tm (secretos no encontró claves en el repositorio, pero la rotación sigue siendo obligatoria si alguna se compartió) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 694.71 Tm (por chat o captura.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 674.08 Tm (8. Paso 6 · Arquitectura desplegada) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 667.08 m 547.28 667.08 l S
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 653.08 Tm (El inventario se obtuvo del backend real, no del código. development tiene 14 endpoints en Tienda y 8 en) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 640.15 Tm (QuizzerMatch; production tiene 11 y 5. Faltan en production EstadoInicial, ForzarErrorPrueba y) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 627.23 Tm (HoraDelServidor, además de QuickMatch, CancelQuickMatch y GetActiveMatch. Producción también conserva una) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 614.31 Tm (leaderboard antigua \(987654321 · Clasificatoria\) que no usa el cliente actual.) Tj ET
+0.900 0.940 0.980 rg 48.00 582.39 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 589.13 Tm (Módulo) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 152.62 589.13 Tm (Dev) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 238.43 589.13 Tm (Endpoints) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 308.64 589.13 Tm (Prod) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 394.45 589.13 Tm (Endpoints) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 464.67 589.13 Tm (Estado) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 572.13 Tm (QuizzerMatch) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 152.62 572.13 Tm (2026-12-01) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 238.43 572.13 Tm (8) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 308.64 572.13 Tm (2026-11-05) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 394.45 572.13 Tm (5) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 464.67 572.13 Tm (deriva) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 565.39 m 547.28 565.39 l S
+0.975 0.980 0.990 rg 48.00 548.39 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 555.13 Tm (Tienda) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 152.62 555.13 Tm (2026-12-06) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 238.43 555.13 Tm (14) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 308.64 555.13 Tm (2026-11-09) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 394.45 555.13 Tm (11) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 464.67 555.13 Tm (deriva) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 548.39 m 547.28 548.39 l S
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 536.39 Tm (Recursos verificados) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 521.39 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 521.39 Tm (Cloud Save: índices nivel_1 y trofeos_-1 en default y public, todos READY.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 506.61 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 506.61 Tm (Leaderboards: trofeos_dvsc \(«Trofeos del curso»\); producción conserva 987654321 \(«Clasificatoria»\).) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 491.83 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 491.83 Tm (Política: DenyPlayerWriteLeaderboards; 0 políticas por jugador.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 477.05 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 477.05 Tm (Remote Config: seis llaves documentadas desde el código \(tabla_heroes, rivales_npc, progresion,) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 464.27 Tm (campana_evento, bienvenida, temporada\); la exportación por CLI devolvió 401 por permisos.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 449.49 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 449.49 Tm (Inventario de la segunda semana: 202 operaciones; el sistema actual conserva la misma separación) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 436.71 Tm (cliente/servidor y añade idempotencia y métricas.) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 5) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 14412 >>
+stream
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 787.89 Tm (Figura 1. Arquitectura real y decisiones) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 780.89 m 547.28 780.89 l S
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 766.89 Tm (El diagrama se genera desde el inventario desplegado. Las cajas rojas marcan la deriva entre development y) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 753.83 Tm (production; la banda inferior resume las decisiones con su evidencia.) Tj ET
+BT /F2 9.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 52.00 732.76 Tm (CLIENTE UNITY) Tj ET
+BT /F2 9.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 218.43 732.76 Tm (UGS) Tj ET
+BT /F2 9.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 384.85 732.76 Tm (SERVIDOR / DATOS) Tj ET
+0.960 0.980 1.000 rg 52.00 668.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 52.00 668.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 59.00 700.76 Tm (Escenas + panel) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 59.00 684.76 Tm (capturas y reporte) Tj ET
+0.960 0.980 1.000 rg 220.43 668.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 220.43 668.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 227.43 700.76 Tm (Authentication) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 227.43 684.76 Tm (jugador anónimo) Tj ET
+0.960 0.980 1.000 rg 388.85 668.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 388.85 668.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 395.85 700.76 Tm (Estado y validación) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 395.85 684.76 Tm (monedas, héroes, recibos) Tj ET
+0.960 0.980 1.000 rg 52.00 610.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 52.00 610.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 59.00 642.76 Tm (DTOs + SDK) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 59.00 626.76 Tm (Cloud Code/Save/Auth) Tj ET
+0.960 0.980 1.000 rg 220.43 610.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 220.43 610.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 227.43 642.76 Tm (Tienda · 14 endpoints) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 227.43 626.76 Tm (economía, evento, ranking) Tj ET
+0.960 0.980 1.000 rg 388.85 610.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 388.85 610.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 395.85 642.76 Tm (Combate/economía) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 395.85 626.76 Tm (resultado en servidor) Tj ET
+0.960 0.980 1.000 rg 52.00 552.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 52.00 552.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 59.00 584.76 Tm (Sesión anónima) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 59.00 568.76 Tm (token por entorno) Tj ET
+0.960 0.980 1.000 rg 220.43 552.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 220.43 552.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 227.43 584.76 Tm (QuizzerMatch · 8 endpoints) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 227.43 568.76 Tm (partida online) Tj ET
+1.000 0.950 0.950 rg 388.85 552.76 154.43 50.00 re f
+0.900 0.750 0.750 RG 0.80 w 388.85 552.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 395.85 584.76 Tm (Prod: Tienda 11 endpoints) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 395.85 568.76 Tm (deriva respecto a dev) Tj ET
+0.960 0.980 1.000 rg 52.00 494.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 52.00 494.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 59.00 526.76 Tm (Reintentos) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 59.00 510.76 Tm (mismo idOperacion) Tj ET
+0.960 0.980 1.000 rg 220.43 494.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 220.43 494.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 227.43 526.76 Tm (Cloud Save) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 227.43 510.76 Tm (protected/public/default) Tj ET
+0.960 0.980 1.000 rg 388.85 494.76 154.43 50.00 re f
+0.780 0.850 0.930 RG 0.80 w 388.85 494.76 154.43 50.00 re S
+BT /F2 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 395.85 526.76 Tm (Observability) Tj ET
+BT /F1 7.00 Tf 0.420 0.460 0.520 rg 1 0 0 1 395.85 510.76 Tm (468 logs · 12 errores) Tj ET
+0.420 0.460 0.520 RG 1.00 w 206.43 692.76 m 220.43 692.76 l S
+0.420 0.460 0.520 rg 220.43 692.76 m 216.48 690.60 l 215.93 692.76 l f
+0.420 0.460 0.520 rg 220.43 692.76 m 216.48 694.92 l 215.93 692.76 l f
+0.420 0.460 0.520 RG 1.00 w 374.85 692.76 m 388.85 692.76 l S
+0.420 0.460 0.520 rg 388.85 692.76 m 384.90 690.60 l 384.35 692.76 l f
+0.420 0.460 0.520 rg 388.85 692.76 m 384.90 694.92 l 384.35 692.76 l f
+0.420 0.460 0.520 RG 1.00 w 206.43 634.76 m 220.43 634.76 l S
+0.420 0.460 0.520 rg 220.43 634.76 m 216.48 632.60 l 215.93 634.76 l f
+0.420 0.460 0.520 rg 220.43 634.76 m 216.48 636.92 l 215.93 634.76 l f
+0.420 0.460 0.520 RG 1.00 w 374.85 634.76 m 388.85 634.76 l S
+0.420 0.460 0.520 rg 388.85 634.76 m 384.90 632.60 l 384.35 634.76 l f
+0.420 0.460 0.520 rg 388.85 634.76 m 384.90 636.92 l 384.35 634.76 l f
+0.420 0.460 0.520 RG 1.00 w 206.43 576.76 m 220.43 576.76 l S
+0.420 0.460 0.520 rg 220.43 576.76 m 216.48 574.60 l 215.93 576.76 l f
+0.420 0.460 0.520 rg 220.43 576.76 m 216.48 578.92 l 215.93 576.76 l f
+0.420 0.460 0.520 RG 1.00 w 374.85 576.76 m 388.85 576.76 l S
+0.420 0.460 0.520 rg 388.85 576.76 m 384.90 574.60 l 384.35 576.76 l f
+0.420 0.460 0.520 rg 388.85 576.76 m 384.90 578.92 l 384.35 576.76 l f
+1.000 0.970 0.860 rg 48.00 684.19 499.28 56.58 re f
+0.850 0.580 0.050 rg 48.00 684.19 3.00 56.58 re f
+BT /F1 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 731.76 Tm (Decisiones con evidencia: \(1\) el combate y la semilla viven en el servidor; \(2\) las llaves protegidas solo las) Tj ET
+BT /F1 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 720.12 Tm (escribe el token de servicio \(401 comprobado\); \(3\) los reintentos reutilizan el mismo idOperacion \(sin duplicados\);) Tj ET
+BT /F1 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 708.47 Tm (\(4\) el cliente valida 1–64, pero el servidor aún acepta idOperacion de 65/100.000 caracteres \(hallazgo\); \(5\)) Tj ET
+BT /F1 8.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 696.83 Tm (production está desactualizada respecto a development.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 670.19 Tm (9. Seguridad) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 663.19 m 547.28 663.19 l S
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 649.19 Tm (La superficie de ataque se reduce a tres preguntas: ¿el cliente puede escribir lo que decide la economía?,) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 636.12 Tm (¿puede fijar el resultado del combate?, ¿puede leer secretos? Las tres respuestas son no. La evidencia es) Tj ET
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 623.06 Tm (reproducible y no dependió de la interfaz: se usó HTTP directo con el token del jugador.) Tj ET
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 603.99 Tm (Controles que funcionan) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 588.99 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 588.99 Tm (Separación de clases de Cloud Save: protected \(solo servicio\), public/default \(cliente\).) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 574.21 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 574.21 Tm (Identidad desde context.PlayerId, nunca desde un parámetro del cliente.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 559.43 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 559.43 Tm (Combate, semilla, recompensa y precios calculados en el servidor.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 544.65 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 544.65 Tm (Ranking escrito con token de servicio y política que deniega Write al Player.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 529.87 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 529.87 Tm (Validación de tamaño en el cliente y ids gigantes sin efecto sobre el estado.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 515.09 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 515.09 Tm (Cero secretos hardcodeados y cero tokens en query strings.) Tj ET
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 496.31 Tm (Riesgos y tratamiento) Tj ET
+0.900 0.940 0.980 rg 48.00 464.31 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 471.06 Tm (Riesgo) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 212.73 471.06 Tm (Impacto) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 359.58 471.06 Tm (Tratamiento) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 454.06 Tm (idOperacion sin límite en el servidor) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 212.73 454.06 Tm (Logs y respuestas infladas) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 359.58 454.06 Tm (Validar 1–64 y truncar en logs) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 447.31 m 547.28 447.31 l S
+0.975 0.980 0.990 rg 48.00 419.71 499.28 27.60 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 437.06 Tm (Producción desactualizada) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 212.73 437.06 Tm (El cliente nuevo no encuentra) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 212.73 426.46 Tm (endpoints) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 359.58 437.06 Tm (Ventana de despliegue y smoke test) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 419.71 m 547.28 419.71 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 409.46 Tm (Leaderboard antigua en producción) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 212.73 409.46 Tm (Datos y coste innecesarios) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 359.58 409.46 Tm (Revisar y retirar con el owner) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 402.71 m 547.28 402.71 l S
+0.975 0.980 0.990 rg 48.00 385.71 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 392.46 Tm (Error de validación como ERROR) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 212.73 392.46 Tm (Ruido y alertas falsas) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 359.58 392.46 Tm (Loguear como advertencia) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 385.71 m 547.28 385.71 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 375.46 Tm (Sin transacción global) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 212.73 375.46 Tm (Estados parciales) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 359.58 375.46 Tm (Idempotencia, recibos y compensación) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 368.71 m 547.28 368.71 l S
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 354.71 Tm (10. Escalabilidad) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 347.71 m 547.28 347.71 l S
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 333.71 Tm (Las pruebas del segundo corte midieron el camino caliente: economía, compras y combates. 10.000 de oro se) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 320.79 Tm (movieron en 54 llamadas; se sostuvieron 314 operaciones concurrentes con p95 de 1.200 ms; 50 compras) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 307.87 Tm (concurrentes terminaron 50/50 con p95 de 485 ms y p99 de 681 ms. La carrera de 20 jugadores con saldo para) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 294.95 Tm (una sola compra terminó 20/20 con un único éxito y 0 dobles.) Tj ET
+0.900 0.940 0.980 rg 48.00 263.03 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 269.77 Tm (Prueba) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 172.24 269.77 Tm (Resultado) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 338.66 269.77 Tm (Lectura) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 252.77 Tm (10.000 de oro) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 172.24 252.77 Tm (54 llamadas) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 338.66 252.77 Tm (El coste crece con las operaciones, no con el) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 338.66 242.17 Tm (saldo) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 235.43 m 547.28 235.43 l S
+0.975 0.980 0.990 rg 48.00 218.43 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 225.17 Tm (Concurrencia) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 172.24 225.17 Tm (314 operaciones · p95 1.200 ms) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 338.66 225.17 Tm (Aceptable para el corte; vigilar p99) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 218.43 m 547.28 218.43 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 208.17 Tm (50 compras) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 172.24 208.17 Tm (50/50 · p95 485 ms) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 338.66 208.17 Tm (Sin conflictos entre jugadores distintos) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 201.43 m 547.28 201.43 l S
+0.975 0.980 0.990 rg 48.00 184.43 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 191.17 Tm (Carrera 20) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 172.24 191.17 Tm (20/20 · 1 éxito · 0 dobles) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 338.66 191.17 Tm (El write lock y el saldo protegen la compra) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 184.43 m 547.28 184.43 l S
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 176.43 Tm (Cuello de botella principal: cada operación lee y escribe varias llaves y consulta Remote Config. La palanca) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 163.65 Tm (más barata es cachear la configuración de sesión y reducir lecturas repetidas; la más estructural es separar) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 150.87 Tm (el recibo idempotente en una llave pequeña. No se propone escalar a ciegas: primero se mide el p99 y el coste) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 138.09 Tm (por operación.) Tj ET
+1.000 0.970 0.860 rg 48.00 91.17 499.28 34.14 re f
+0.850 0.580 0.050 rg 48.00 91.17 3.00 34.14 re f
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 116.31 Tm (Decisión: mantener el estado en Cloud Save y la lógica en Cloud Code hasta que el p99 o el coste justifiquen) Tj ET
+BT /F1 8.50 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 104.24 Tm (una capa propia. La idempotencia ya está en el camino caliente y es la base para escalar.) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 6) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 9849 >>
+stream
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 787.89 Tm (11. Resiliencia) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 780.89 m 547.28 780.89 l S
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 766.89 Tm (Con 2.000 ms de latencia y 30 % de pérdida, la sesión completa tardó 64–81 s y necesitó hasta 10 intentos.) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 753.97 Tm (Los reintentos reutilizaron el mismo idOperacion: 5 compras y 5 combates se aplicaron una sola vez. La) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 741.05 Tm (carrera de 20 jugadores no produjo dobles. Bajo carga sostenida se mantuvo el 60 % del throughput y el) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 728.12 Tm (backlog se estabilizó en 7,7 %, no al 100 %.) Tj ET
+0.900 0.940 0.980 rg 48.00 696.20 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 702.95 Tm (Escenario) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 187.37 702.95 Tm (Resultado) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 376.49 702.95 Tm (Conclusión) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 685.95 Tm (Red mala) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 187.37 685.95 Tm (64–81 s · 10 intentos) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 376.49 685.95 Tm (El cliente aguanta y no duplica) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 679.20 m 547.28 679.20 l S
+0.975 0.980 0.990 rg 48.00 662.20 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 668.95 Tm (Reintento idempotente) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 187.37 668.95 Tm (5 compras + 5 combates = 1 aplicación) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 376.49 668.95 Tm (El recibo protege la economía) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 662.20 m 547.28 662.20 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 651.95 Tm (Carrera) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 187.37 651.95 Tm (20/20 · 1 éxito · 0 dobles) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 376.49 651.95 Tm (El saldo y el lock son suficientes) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 645.20 m 547.28 645.20 l S
+0.975 0.980 0.990 rg 48.00 628.20 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 634.95 Tm (Carga sostenida) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 187.37 634.95 Tm (60 % throughput · backlog 7,7 %) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 376.49 634.95 Tm (El sistema se estabiliza, no colapsa) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 628.20 m 547.28 628.20 l S
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 620.20 Tm (No hay transacción global entre Cloud Save, Remote Config y Leaderboards. La estrategia es idempotencia +) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 607.42 Tm (recibo + compensación: si el ranking falla, el combate ya está guardado y el siguiente envío corrige el) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 594.64 Tm (total. Es una decisión consciente: se prioriza no perder la compra/combate sobre la consistencia instantánea) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 581.86 Tm (del adorno.) Tj ET
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 563.08 Tm (Mejoras recomendadas) Tj ET
+BT /F2 9.90 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 548.08 Tm (•) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 548.08 Tm (Backoff con jitter y presupuesto de tiempo por operación, no solo número de intentos.) Tj ET
+BT /F2 9.90 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 533.44 Tm (•) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 533.44 Tm (Métricas de p99 y de reintentos por endpoint en el panel de Observability.) Tj ET
+BT /F2 9.90 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 518.81 Tm (•) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 518.81 Tm (Alerta cuando un error de validación supera un umbral \(para no confundirlo con una caída\).) Tj ET
+BT /F2 9.90 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 504.17 Tm (•) Tj ET
+BT /F1 8.90 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 504.17 Tm (Prueba de caos periódica con el proxy y ventana de mantenimiento documentada.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 483.53 Tm (12. Paso 9 · Presentación y demo) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 476.53 m 547.28 476.53 l S
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 462.53 Tm (La presentación tiene cinco bloques: contexto, seguridad, escalabilidad, resiliencia y cierre con demo. Se) Tj ET
+BT /F1 9.10 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 449.61 Tm (genera en HTML \(navegable con flechas\) y en PDF \(para subir a Canvas\).) Tj ET
+0.900 0.940 0.980 rg 48.00 417.69 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 424.43 Tm (Bloque) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 155.89 424.43 Tm (Mensaje) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 357.21 424.43 Tm (Evidencia) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 407.43 Tm (1. Contexto) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 155.89 407.43 Tm (Qué se auditó y qué no se tocó) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 357.21 407.43 Tm (development; production intacta) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 400.69 m 547.28 400.69 l S
+0.975 0.980 0.990 rg 48.00 383.69 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 390.43 Tm (2. Seguridad) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 155.89 390.43 Tm (El cliente no puede escribir la economía) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 357.21 390.43 Tm (401 + estado 500 ORO) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 383.69 m 547.28 383.69 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 373.43 Tm (3. Escalabilidad) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 155.89 373.43 Tm (Aguanta el corte y tiene palancas claras) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 357.21 373.43 Tm (p95 1.200 ms · 314) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 366.69 m 547.28 366.69 l S
+0.975 0.980 0.990 rg 48.00 349.69 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 356.43 Tm (4. Resiliencia) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 155.89 356.43 Tm (Reintenta sin duplicar) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 357.21 356.43 Tm (10 intentos · 0 dobles) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 349.69 m 547.28 349.69 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 339.43 Tm (5. Cierre + demo) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 155.89 339.43 Tm (Qué se entrega y qué sigue) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 357.21 339.43 Tm (PDF, diagrama, presentación) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 332.69 m 547.28 332.69 l S
+BT /F2 12.50 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 320.69 Tm (Guion de demo \(5 minutos\)) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 305.69 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 305.69 Tm (Abrir la escena pruebas de tareas y mostrar el panel Lab 16.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 290.91 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 290.91 Tm (Paso 4: ejecutar la auditoría de escrituras y señalar 401, 200 y el estado intacto.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 276.13 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 276.13 Tm (Paso 3: mostrar el cliente rechazando 65 caracteres y el servidor aceptándolos \(hallazgo\).) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 261.35 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 261.35 Tm (Paso 6: abrir el inventario y comparar los endpoints de development y production.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 246.57 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 246.57 Tm (Cerrar con el diagrama y la diapositiva de conclusiones.) Tj ET
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 225.79 Tm (13. Paso 10 · Entrega) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 218.79 m 547.28 218.79 l S
+BT /F1 9.20 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 204.79 Tm (Antes de subir a Canvas, verificar:) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 189.72 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 189.72 Tm (PDF: Equipo_NN_ReporteTecnicoFinal.pdf \(renombrar NN por el número de equipo\).) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 174.94 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 174.94 Tm (Diagrama: diagrama-arquitectura-lab16.svg \(abrir en el navegador o convertir a PNG\).) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 160.16 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 160.16 Tm (Presentación: presentacion-lab16.pdf y presentacion-lab16.html.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 145.38 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 145.38 Tm (Evidencias: capturas de Unity del panel y de la consola, más los JSON/TXT de la carpeta lab16.) Tj ET
+BT /F2 10.00 Tf 0.000 0.520 0.520 rg 1 0 0 1 58.00 130.60 Tm (•) Tj ET
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 70.00 130.60 Tm (Checklist: pasos 1–10 marcados y una nota de qué quedó pendiente \(despliegue en production\).) Tj ET
+1.000 0.970 0.860 rg 48.00 83.40 499.28 34.42 re f
+0.850 0.580 0.050 rg 48.00 83.40 3.00 34.42 re f
+BT /F1 8.60 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 108.82 Tm (Pendiente consciente: production no se actualizó. Si el curso exige el despliegue, debe hacerse con) Tj ET
+BT /F1 8.60 Tf 0.100 0.120 0.160 rg 1 0 0 1 62.00 96.61 Tm (autorización, ventana de mantenimiento y el mismo smoke test que se usó en development.) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 7) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2842 >>
+stream
+BT /F2 17.00 Tf 0.070 0.200 0.420 rg 1 0 0 1 48.00 787.89 Tm (Anexo · Evidencias y reproducción) Tj ET
+0.000 0.520 0.520 RG 2.00 w 48.00 780.89 m 547.28 780.89 l S
+BT /F1 9.00 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 766.89 Tm (Comandos usados \(desde la raíz del repositorio\):) Tj ET
+0.900 0.940 0.980 rg 48.00 735.11 499.28 17.00 re f
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 51.20 741.86 Tm (Paso) Tj ET
+BT /F2 8.30 Tf 0.070 0.200 0.420 rg 1 0 0 1 103.36 741.86 Tm (Comando) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 724.86 Tm (1) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 103.36 724.86 Tm (recursos\\scripts\\exportar-logs-lab16.ps1 -Ambiente development) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 718.11 m 547.28 718.11 l S
+0.975 0.980 0.990 rg 48.00 701.11 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 707.86 Tm (3a) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 103.36 707.86 Tm (python recursos\\pruebas\\auditar_secretos.py) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 701.11 m 547.28 701.11 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 690.86 Tm (3b) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 103.36 690.86 Tm (python recursos\\pruebas\\probar_parametros.py --ambiente development) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 684.11 m 547.28 684.11 l S
+0.975 0.980 0.990 rg 48.00 667.11 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 673.86 Tm (4) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 103.36 673.86 Tm (python recursos\\pruebas\\auditar_escrituras.py --ambiente development) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 667.11 m 547.28 667.11 l S
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 656.86 Tm (6) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 103.36 656.86 Tm (recursos\\scripts\\inventario-lab16.ps1) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 650.11 m 547.28 650.11 l S
+0.975 0.980 0.990 rg 48.00 633.11 499.28 17.00 re f
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 51.20 639.86 Tm (7–9) Tj ET
+BT /F1 8.30 Tf 0.100 0.120 0.160 rg 1 0 0 1 103.36 639.86 Tm (python recursos\\pruebas\\generar_entregables.py --que todos) Tj ET
+0.900 0.920 0.950 RG 0.60 w 48.00 633.11 m 547.28 633.11 l S
+BT /F1 8.70 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 625.11 Tm (Los archivos de evidencia están en recursos/evidencias/lab16: resumen-logs-*.json/txt, logs-*.json,) Tj ET
+BT /F1 8.70 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 612.76 Tm (errores-*.csv, auditoria-secretos-*, auditoria-parametros-*, auditoria-escrituras-*, inventario-sistema-*,) Tj ET
+BT /F1 8.70 Tf 0.100 0.120 0.160 rg 1 0 0 1 48.00 600.40 Tm (rc-development/ y rc-production/.) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 48.00 24.00 Tm (Equipo NN · Reporte técnico final · Lab 16 · 06/12/2026) Tj ET
+BT /F1 7.50 Tf 0.420 0.460 0.520 rg 1 0 0 1 516.98 24.00 Tm (Pagina 8) Tj ET
+endstream
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000169 00000 n 
+0000000266 00000 n 
+0000000368 00000 n 
+0000000473 00000 n 
+0000000625 00000 n 
+0000003586 00000 n 
+0000003738 00000 n 
+0000012804 00000 n 
+0000012958 00000 n 
+0000022606 00000 n 
+0000022760 00000 n 
+0000034225 00000 n 
+0000034379 00000 n 
+0000040125 00000 n 
+0000040279 00000 n 
+0000054745 00000 n 
+0000054899 00000 n 
+0000064801 00000 n 
+0000064955 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+67850
+%%EOF

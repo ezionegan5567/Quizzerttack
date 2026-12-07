@@ -37,7 +37,7 @@ public class PanelAuthLab01 : MonoBehaviour
 
     [Header("Navegación")]
     [Tooltip("Escena que se carga al pulsar JUGAR (debe estar en Build Settings).")]
-    public string escenaSiguiente = "Main Menu";
+    public string escenaSiguiente = "OpeningMainScene";
 
     // ---- paleta ----
     static readonly Color FondoJuego = new Color(0.05f, 0.06f, 0.11f, 1f);
@@ -246,6 +246,14 @@ public class PanelAuthLab01 : MonoBehaviour
         });
     }
 
+    string ResolverEscenaDestino()
+    {
+        if (string.IsNullOrWhiteSpace(escenaSiguiente) ||
+            string.Equals(escenaSiguiente.Trim(), "Main Menu", StringComparison.OrdinalIgnoreCase))
+            return "OpeningMainScene";
+        return escenaSiguiente.Trim();
+    }
+
     // Botón JUGAR: sale de la escena del lab y entra al juego con la sesión ya abierta.
     public void OnJugar()
     {
@@ -255,30 +263,27 @@ public class PanelAuthLab01 : MonoBehaviour
             return;
         }
 
-        if (string.IsNullOrEmpty(escenaSiguiente))
+        string menu = ResolverEscenaDestino();
+        if (!Application.CanStreamedLevelBeLoaded(menu))
         {
-            Mensaje("Falta configurar la escena siguiente en el componente.", true);
+            Mensaje($"La escena '{menu}' no está en Build Settings.", true);
             return;
         }
 
-        if (!Application.CanStreamedLevelBeLoaded(escenaSiguiente))
-        {
-            Mensaje($"La escena '{escenaSiguiente}' no está en Build Settings.", true);
-            return;
-        }
-
-        AnadirLinea($"[Lab01] JUGAR -> escena '{escenaSiguiente}' con el Player ID {ServiciosBootstrap.PlayerIdActual}.");
-        SceneManager.LoadScene(escenaSiguiente);
+        AnadirLinea($"[Lab01] JUGAR -> escena '{menu}' con el Player ID {ServiciosBootstrap.PlayerIdActual}.");
+        SceneManager.LoadScene(menu);
     }
 
     void VolverAlMenuPrincipal()
     {
-        const string menu = "Main Menu";
+        // La escena del menú principal del proyecto es OpeningMainScene.
+        string menu = ResolverEscenaDestino();
         if (!Application.CanStreamedLevelBeLoaded(menu))
         {
-            Mensaje("No encuentro la escena Main Menu en Build Settings.", true);
+            Mensaje($"No encuentro la escena '{menu}' en Build Settings.", true);
             return;
         }
+        AnadirLinea($"[Lab01] Sesión lista -> escena '{menu}' con el Player ID {ServiciosBootstrap.PlayerIdActual}.");
         SceneManager.LoadScene(menu);
     }
 

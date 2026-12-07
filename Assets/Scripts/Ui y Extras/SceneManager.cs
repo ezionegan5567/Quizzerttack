@@ -66,11 +66,23 @@ public class ScenesManager : MonoBehaviour
 
     public void MainPage() => StartTransition("OpeningMainScene");
     public void SelectorScene() => StartTransition("SelectorScene");
-    public void Map1() => StartTransition("TestCinematic");
-    public void MazoScene()
+
+    // Botón "Jugar": partida offline contra IA en campodebatallaofline.
+    public void Map1()
     {
+        SelectorMazoBatalla.EntrarEnModoLocal = true;
+        StartTransition("campodebatallaofline");
+    }
+
+    // Botón "Editar Mazo": editor/selección de mazo.
+    public void MazoScene() => StartTransition("SeleccionaMazo");
+
+    // Botón "Jugar Online": va al lobby selector de servidores.
+    // Desde el lobby se entra a campodebatallaonline SOLO si hay un jugador en el servidor.
+    public void JugarOnline()
+    {
+        SelectorMazoBatalla.EntrarEnModoLocal = false;
 #if UGS_ON
-        // El botón Jugar del menú principal es la entrada al PvP.
         // Si aún no hay identidad, abrir primero el acceso a cuenta.
         if (!ServiciosBootstrap.HaySesion)
         {
@@ -78,17 +90,18 @@ public class ScenesManager : MonoBehaviour
             return;
         }
 
-        const string escenaBatalla = "campo de batalla";
-        if (!Application.CanStreamedLevelBeLoaded(escenaBatalla))
+        const string escenaLobby = "LobbyServidores";
+        if (!Application.CanStreamedLevelBeLoaded(escenaLobby))
         {
-            Debug.LogError("La escena 'campo de batalla' no está habilitada en Build Settings.");
+            Debug.LogError("La escena 'LobbyServidores' no está habilitada en Build Settings.");
             return;
         }
 
         PanelPartidaOnline.PrepararEntradaDesdeMenu();
-        StartTransition(escenaBatalla);
+        StartTransition(escenaLobby);
 #else
-        StartTransition("SeleccionaMazo");
+        SelectorMazoBatalla.EntrarEnModoLocal = true;
+        StartTransition("campodebatallaofline");
 #endif
     }
     public void OptionsScene() => StartTransition("EscenaOpciones");

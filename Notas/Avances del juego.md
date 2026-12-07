@@ -1,6 +1,16 @@
 # Avances del juego
 
-> Actualizado 2026-11-07 — nota maestra. Detalle en [[Sistemas]], [[Cartas-Heroes]], [[Facciones]], [[PartidaOnline]], [[Lab01-Autenticacion]], [[Lab08-Combate]], [[Lab10-Progresion]], [[Lab11-Ranking]] y [[Lab12-Evento]].
+> Actualizado 2026-12-01 — nota maestra. Detalle en [[Sistemas]], [[Cartas-Heroes]], [[Facciones]], [[PartidaOnline]], [[Lab01-Autenticacion]], [[Lab08-Combate]], [[Lab10-Progresion]], [[Lab11-Ranking]], [[Lab12-Evento]] y [[Sesion-2026-12-01-Mazos-y-PvP]].
+
+## 0.6 Mazos y PvP desde el campo de batalla (NUEVO 2026-12-01)
+
+Detalle completo en [[Sesion-2026-12-01-Mazos-y-PvP]].
+- **Editor de mazo funcional:** las 20 cartas de `SeleccionaMazo` ya se seleccionan; **Guardar Mazo** persiste en `PlayerPrefs` (`QuizzerAttack.MazoJugador`, hasta 6), **Borrar Mazo** limpia y **Mazo Aleatorio** llena. Al volver, el mazo guardado se repinta.
+- **Pantalla CAMPO DE BATALLA:** al entrar por **Jugar**, `SelectorMazoBatalla` (creado en runtime) ofrece “Mi mazo guardado”, F1–F4 y “Mazo aleatorio”; el rival recibe otra facción; la moneda espera la elección. El campo usa 5 espacios: si hay 6 guardadas, se usan las 5 primeras.
+- **PvP real desde la misma pantalla:** nueva opción “Jugar contra un jugador online” (con `UGS_ON`) que recarga la escena sin modo local y busca rival. **Jugar Online** del menú entra a la sala y busca con el botón **Buscar rival** (deja cambiar perfil antes).
+- **Escena real, no solo panel:** al llegar a `EnJuego`, `EscenaOnline` silencia lo local, prepara las manos con las facciones del servidor y dibuja la vista autoritativa; los clics y el quiz van al servidor. El panel F7 queda como sala/lobby.
+- **Verdad:** la práctica local es a dos lados (sin IA) y no usa el servidor; el PvP es por turnos (no tiempo real) y la facción online la asigna el servidor, no el mazo guardado.
+- **Estado:** compila con 0 errores; **no probado en Unity** todavía. Development tiene `QuizzerMatch` v3; production sigue en v1 (handshake “cliente 3, servidor 1”). Sin commit, sin push y sin despliegues.
 
 ## LiveOps: evento programado (NUEVO 2026-11-07 — Guía Lab #12)
 
@@ -75,7 +85,7 @@ Detalle completo en [[Lab01-Autenticacion]].
 ## 1. Proyecto
 - **Quizzerttack** — Unity 2D URP, card-battler estilo PvZ Heroes, 2 jugadores (local y, desde 2026-11-05, también online por turnos con Cloud Code).
 - **Escena:** `Assets/Scenes/SampleScene.unity` — 10 cartas (5 P1 + 5 P2), 6 puntos (`puntosLuchadores`, 3 por lado, `indiceCasilla` 0-2), Canvas, Galería, Gestor, Moneda, Quiz, Timer.
-- **Scripts:** combate en `Assets/Scripts/Combate/` (10: `MonedaInicial`, `GestorTurnos`, `Temporizador`, `MazoFaccion`, `DatosFacciones`, `CartaSeleccion`, `CartaHover`, `Peleador`, `QuizHabilidades`, `GaleriaArte`) + online en `Assets/Scripts/Online/` (Firebase, Labs 08–11: `UgsRival`, `UgsDefensa`, `ProgresionCliente`, `RankingCliente`, `ReproductorCombate`, `SimuladorBatalla`, paneles y demos) + **partida online por turnos** en `Assets/Scripts/Online/Partida/` (3: `PartidaDto`, `PartidaOnlineService`, `PanelPartidaOnline`).
+- **Scripts:** combate en `Assets/Scripts/Combate/` (11: `MonedaInicial`, `GestorTurnos`, `Temporizador`, `MazoFaccion`, `DatosFacciones`, `CartaSeleccion`, `CartaHover`, `Peleador`, `QuizHabilidades`, `GaleriaArte`, `SelectorMazoBatalla`) + online en `Assets/Scripts/Online/` (Firebase, Labs 08–11: `UgsRival`, `UgsDefensa`, `ProgresionCliente`, `RankingCliente`, `ReproductorCombate`, `SimuladorBatalla`, paneles y demos) + **partida online por turnos** en `Assets/Scripts/Online/Partida/` (5: `PartidaDto`, `PartidaOnlineService`, `PanelPartidaOnline`, `EscenaOnline`, `ModoOnline`) + menú/mazos en `Assets/Scripts/Ui y Extras/` (`SceneManager`, `CardItem`, `DeckManager`, `MazosGuardados`).
 - **Prefabs:** `Assets/prefab/Triangle` x2 (placeholder héroe). **Arte:** `Assets/Dibujo y artes/` + `GaleriaArte` (20 carta + 20 campo P1 + 20 campo P2).
 
 ## 2. Loop verificado
@@ -112,6 +122,10 @@ Detalle completo en [[Lab01-Autenticacion]].
 - [x] Autoritativo: `ResolverCombate`/`RepetirCombate` en Cloud Code + replay del battle log en el cliente (2026-11-02)
 - [x] Ranking: tabla `trofeos_dvsc` publicada por el servidor + top/puesto/vecinos en el cliente + política `.ac` (2026-11-02)
 - [x] Partida online por turnos: módulo `QuizzerMatch` **desplegado** (5 funciones) + cliente compilando en Unity con `UGS_ON` + panel F7 con sondeo de respaldo (2026-11-05, ver [[PartidaOnline]])
+- [x] **Mazos:** editor de `SeleccionaMazo` con guardar/borrar/aleatorio + persistencia en `PlayerPrefs` (2026-12-01)
+- [x] **Campo de batalla:** selector de mazo + opción PvP online + `EscenaOnline` en la escena real (2026-12-01)
+- [ ] Probar en Unity el flujo de mazos y una partida PvP completa con dos identidades (2026-12-01)
+- [ ] Desplegar `QuizzerMatch` v3 en production (hoy v1)
 - [x] LiveOps del Lab 12: evento `campana_evento` leído desde Remote Config cada 15 s (aparece y desaparece sin reiniciar), bonus de bienvenida por segmento, descuento de tienda cobrado por el servidor y botín exclusivo (2026-11-09, ver [[Lab12-Evento]])
 - [ ] Push de la partida online con **dos Editores** y actividades 5–13 de `docs/PRUEBAS.md`
 - [ ] Fase 5 con animación (ahora instantánea)
@@ -131,6 +145,7 @@ Detalle completo en [[Lab01-Autenticacion]].
 - 2026-11-02: **Lab #11 implementado** — tabla `trofeos_dvsc` (desc + keepLatest + reset mensual con archivo + tiers), trofeos sumados/restados en el servidor con suelo 0 (`CambioDeTrofeos`, 10.000 combates en prueba), publicación del **total** con token de servicio después de guardar, cliente de solo lectura (top 10 / mi puesto / vecinos / temporada) y política `.ac` que rechaza la escritura del jugador (ver [[Lab11-Ranking]])
 - 2026-11-05: **PartidaOnline ya compila en Unity y está desplegado en UGS** — cliente con `UGS_ON` sin errores ni avisos (compilación batchmode del Editor), `ugs deploy PartidaOnline/QuizzerMatch.sln` OK tras añadir `Project/Properties/PublishProfiles/main.pubxml` (sin él el CLI decía *Could not find a Publish Profile*), backend con `HasError: false` y las 5 funciones (`CreateMatch`, `JoinMatch`, `GetMatchState`, `PlayMove` con **10** parámetros, `GetProtocolVersion` sin parámetros); 61/61 pruebas. Falta el push con dos Editores. También se sacaron los 379 archivos de `bin/`+`obj/` del repo y se versionaron los `.csproj`/`.sln` de `Tienda` (ver [[PartidaOnline]] y `docs/REPORTE-issue-2.md`)
 - 2026-11-09: **Lab #12 terminado y verificado en runtime** — el módulo `Tienda` pasó de 8 a 11 funciones (`VistaEvento`, `ReclamarBonusBienvenida`, `ComprarHeroe`); en la corrida final el evento apareció solo (`>> CAMBIÓ: el evento APARECIÓ`, quedan 49:04:36), el daño se aplicó x1.25 en los 6 combates, el Mago se cobró a 840 (‑30 %) y el bono de bienvenida dio +150 ORO una sola vez (segundo reclamo `yaReclamado=True`), todo leído desde override del dashboard. Los dos bugs reales fueron de entrega de Remote Config: 400 por `attributes.unity` faltante y 401 por usar el `ServiceToken` en vez del token del jugador. También se blindó `UgsDefensa.LimpiarPerfil` para que un nombre de perfil con espacios o acentos no rompa el arranque (2026-11-09, ver [[Lab12-Evento]])
+- 2026-12-01: **Mazos y PvP desde el campo de batalla** — editor de mazo conectado (cartas, guardar/borrar/aleatorio, `PlayerPrefs`), pantalla `CAMPO DE BATALLA` con mazo guardado/facciones/aleatorio, y opción “Jugar contra un jugador online” que abre el PvP real; `PanelPartidaOnline` entra solo a `EscenaOnline` al empezar y cancela la búsqueda al cambiar de perfil. 0 errores de compilación; falta probar en Unity y desplegar `QuizzerMatch` v3 en production (ver [[Sesion-2026-12-01-Mazos-y-PvP]])
 
 ## 0.5 Automatización de despliegue y consumo (Lab #14, actualizado 2026-11-24)
 

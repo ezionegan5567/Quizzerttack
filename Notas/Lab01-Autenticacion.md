@@ -183,9 +183,9 @@ Detalles de la interfaz:
   se muestra el aviso contrario. Así el flujo se explica solo.
 - Los mensajes de error salen en pantalla y, con el detalle completo, en **Herramientas → registro**
   (y en la consola, donde además aparecen las líneas `[Authentication]`).
-- El botón **JUGAR** sale del lab y abre la escena del juego con la sesión ya abierta. La escena destino
-  es el campo `escenaSiguiente` del componente (`Main Menu` por defecto); antes de cargar comprueba con
-  `Application.CanStreamedLevelBeLoaded` que esté en Build Settings.
+- El botón **JUGAR** sale del lab y abre el menú principal con la sesión ya abierta. La escena destino
+  es el campo `escenaSiguiente` del componente (en la escena está puesto `OpeningMainScene`); antes de cargar comprueba con
+  `Application.CanStreamedLevelBeLoaded` que esté en Build Settings. El acceso al PvP online se hace desde ese menú con **Jugar Online**.
 
 ### Cómo se demuestra la unificación
 

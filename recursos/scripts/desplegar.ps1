@@ -290,7 +290,7 @@ try {
     $r = Fase-Inicio 1 $total "PRUEBAS LOCALES (sin nube)"
     $pruebas = Join-Path $Raiz "Tienda.Pruebas\Tienda.Pruebas.csproj"
     if (-not (Test-Path $pruebas)) { throw "No existe el proyecto de pruebas: $pruebas" }
-    $salida = Invocar-Dotnet @("test", $pruebas, "--nologo", "-v", "q")
+    $salida = Invocar-Dotnet @("test", $pruebas, "-c", "Release", "--nologo", "-v", "m")
     $resumen = ($salida | Where-Object { [string]$_ -match "Superado|Passed!" } | Select-Object -Last 1)
     Fase-Fin "Pruebas" $r ([string]$resumen).Trim()
 

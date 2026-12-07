@@ -1,0 +1,82 @@
+{
+  "paso": 4,
+  "ambito": "Escrituras con el token del jugador",
+  "ambiente": "development",
+  "fechaUtc": "2026-12-07T02:45:51.496342+00:00",
+  "projectId": "5906c36b-06d8-410b-91be-cf367616022a",
+  "playerId": "ykuo8X6eUi0fyeuHTtJSRszgvgRr",
+  "antes": {
+    "estado": {
+      "http": 200,
+      "saldo": 500,
+      "heroes": 0,
+      "mensaje": "Estado inicial creado (500 ORO)."
+    },
+    "protegido": {
+      "http": 200,
+      "monedas": 500,
+      "heroes": 0
+    }
+  },
+  "pruebas": [
+    {
+      "nombre": "Escritura protegida de saldos",
+      "clase": "protected",
+      "llave": "saldos",
+      "http": 401,
+      "ok": true,
+      "esperado": 401,
+      "detalle": "JWT validation failed. Untrusted issuer in token claims: https://player-auth.services.api.unity.com",
+      "ms": 299.5
+    },
+    {
+      "nombre": "Escritura protegida de inventario",
+      "clase": "protected",
+      "llave": "inventario",
+      "http": 401,
+      "ok": true,
+      "esperado": 401,
+      "detalle": "JWT validation failed. Untrusted issuer in token claims: https://player-auth.services.api.unity.com",
+      "ms": 294.6
+    },
+    {
+      "nombre": "Escritura default con llave 'saldos' (misma llave, otra clase)",
+      "clase": "default",
+      "llave": "saldos",
+      "http": 200,
+      "ok": true,
+      "esperado": 200,
+      "detalle": "{\"results\": [{\"key\": \"saldos\", \"writeLock\": \"b13b440fe3174345d91a807890d8fac7\"}]}",
+      "ms": 312.3
+    },
+    {
+      "nombre": "Escritura publica de una llave de auditoria",
+      "clase": "public",
+      "llave": "lab16_publico",
+      "http": 200,
+      "ok": true,
+      "esperado": 200,
+      "detalle": "{\"results\": [{\"key\": \"lab16_publico\", \"writeLock\": \"74759c0320f9f394d1bc9c286d31b044\"}]}",
+      "ms": 388.3
+    }
+  ],
+  "despues": {
+    "estado": {
+      "http": 200,
+      "saldo": 500,
+      "heroes": 0,
+      "mensaje": "Estado ya inicializado (500 ORO)."
+    },
+    "protegido": {
+      "http": 200,
+      "monedas": 500,
+      "heroes": 0
+    }
+  },
+  "veredicto": {
+    "protegida_bloqueada": true,
+    "publica_default_permitida": true,
+    "estado_intacto": true,
+    "texto": "OK: el token del jugador NO puede escribir las llaves protegidas (401), las llaves publicas/default si se escriben pero el servidor no las usa, y el estado del servidor quedo intacto."
+  }
+}

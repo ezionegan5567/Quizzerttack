@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 16 · Presentación</title>
+<style>
+  :root { --azul:#0d2a5c; --teal:#00a3a3; --fondo:#f4f7fb; --texto:#152033; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#0b1220; color:var(--texto); overflow:hidden; }
+  .slide { display:none; position:absolute; inset:4vh 4vw; background:var(--fondo);
+            border-radius:22px; padding:52px 64px; box-shadow:0 24px 70px rgba(0,0,0,.35);
+            flex-direction:column; }
+  .slide.activa { display:flex; }
+  .etiqueta { color:var(--teal); font-weight:700; letter-spacing:.16em; font-size:13px; }
+  h1 { color:var(--azul); font-size:46px; line-height:1.08; margin:14px 0 6px; }
+  .sub { color:#4a5a72; font-size:20px; margin:0 0 26px; }
+  ul { margin:0; padding-left:26px; }
+  li { font-size:21px; line-height:1.55; margin:10px 0; }
+  li::marker { color:var(--teal); }
+  .nota { margin-top:auto; color:#6a7a90; font-size:14px; border-top:1px solid #d7e0ec; padding-top:14px; }
+  .barra { position:fixed; left:0; bottom:0; height:6px; background:var(--teal); transition:width .2s; }
+  .ayuda { position:fixed; right:18px; bottom:18px; color:#9fb0c8; font-size:12px; }
+  body.imprimir { overflow:visible; background:#fff; }
+  body.imprimir .slide { display:flex; position:relative; inset:auto; margin:0; border-radius:0;
+                           page-break-after:always; min-height:100vh; box-shadow:none; }
+  @media print { body { overflow:visible; background:#fff; } .slide { display:flex; position:relative; inset:auto; margin:0; border-radius:0; page-break-after:always; min-height:100vh; box-shadow:none; } .barra,.ayuda { display:none; } }
+</style>
+</head>
+<body>
+<section class="slide activa" data-indice="0"><div class="etiqueta">01 / 06</div><h1>QuizzerTack · Lab 16</h1><p class="sub">Auditoría de seguridad, escalabilidad y resiliencia</p><ul><li>Qué se auditó y qué se dejó intacto</li><li>Evidencia real, no la de la guía</li><li>Cierre: demo y entrega</li></ul><p class="nota">Equipo NN · 06/12/2026 · development</p></section><section class="slide" data-indice="1"><div class="etiqueta">02 / 06</div><h1>1 · Contexto y alcance</h1><p class="sub">Auditar sin romper</p><ul><li>Entorno de prueba: development. production no se modificó.</li><li>Evidencia: 468 logs en 30 días y 12 errores.</li><li>Escena: pruebas de tareas; scripts reproducibles en recursos/pruebas.</li><li>Límites: production sin logs; exportación de Remote Config con 401.</li></ul><p class="nota">Mensaje: la auditoría es de solo lectura y se puede repetir.</p></section><section class="slide" data-indice="2"><div class="etiqueta">03 / 06</div><h1>2 · Seguridad</h1><p class="sub">El cliente no puede escribir la economía</p><ul><li>Escritura protegida: 401 · estado intacto: 500 ORO y 0 héroes.</li><li>Misma llave en default: 200, pero el servidor no la usa.</li><li>Secretos: 0 críticos, 0 altos, 0 tokens en URLs.</li><li>Parámetros extra ignorados: precio 500, saldo 0.</li><li>Hallazgo: idOperacion de 65/100.000 caracteres aceptado por el servidor.</li></ul><p class="nota">Mensaje: la frontera es la clase de acceso, no el nombre de la llave.</p></section><section class="slide" data-indice="3"><div class="etiqueta">04 / 06</div><h1>3 · Escalabilidad</h1><p class="sub">Aguanta el corte y tiene palancas claras</p><ul><li>10.000 de oro en 54 llamadas.</li><li>314 operaciones concurrentes · p95 1.200 ms.</li><li>50 compras: 50/50 · p95 485 ms · p99 681 ms.</li><li>Carrera 20: 20/20 con 1 éxito y 0 dobles.</li><li>Palanca: cachear configuración y separar el recibo idempotente.</li></ul><p class="nota">Mensaje: primero medir p99 y coste; después escalar.</p></section><section class="slide" data-indice="4"><div class="etiqueta">05 / 06</div><h1>4 · Resiliencia</h1><p class="sub">Reintentar sin duplicar</p><ul><li>2.000 ms de latencia y 30 % de pérdida.</li><li>Sesión de 64–81 s con hasta 10 intentos.</li><li>5 compras + 5 combates = una sola aplicación.</li><li>Carga sostenida: 60 % del throughput, backlog 7,7 %.</li><li>Sin transacción global: recibo + idempotencia + compensación.</li></ul><p class="nota">Mensaje: el sistema se degrada, no colapsa.</p></section><section class="slide" data-indice="5"><div class="etiqueta">06 / 06</div><h1>5 · Arquitectura, cierre y demo</h1><p class="sub">Lo desplegado manda</p><ul><li>Tienda: 14 endpoints en dev vs 11 en prod.</li><li>QuizzerMatch: 8 vs 5.</li><li>Demo: escrituras → parámetros → inventario → diagrama.</li><li>Entrega: PDF, SVG y presentación; production queda pendiente con autorización.</li></ul><p class="nota">Cierre: decisiones con evidencia y un plan claro para producción.</p></section>
+<div class="barra" id="barra"></div>
+<div class="ayuda">← → · espacio · F11 · P para imprimir</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  function mostrar(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach((s,k)=>s.classList.toggle('activa',k===i));
+    document.getElementById('barra').style.width=((i+1)/slides.length*100)+'%';
+  }
+  function imprimir(){ document.body.classList.add('imprimir'); window.print(); }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); mostrar(i+1); }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); mostrar(i-1); }
+    if(e.key==='Home'){ mostrar(0); }
+    if(e.key==='End'){ mostrar(slides.length-1); }
+    if(e.key==='p'||e.key==='P'){ imprimir(); }
+  });
+  document.addEventListener('click',e=>{ if(e.clientX>window.innerWidth/2) mostrar(i+1); else mostrar(i-1); });
+  mostrar(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860">
+<defs>
+<marker id="flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#0d2a5c" text-anchor="start">Arquitectura real del sistema · Lab 16</text>
+<text x="40" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#4a5a72" text-anchor="start">Cliente Unity · UGS (development) · almacenamiento y evidencia</text>
+<line x1="40" y1="86" x2="1200" y2="86" stroke="#00a3a3" stroke-width="3"/>
+<rect x="40" y="110" width="340" height="610" rx="10" fill="#ffffff" stroke="#c9d4e2" stroke-width="1.2"/>
+<rect x="410" y="110" width="380" height="610" rx="10" fill="#ffffff" stroke="#c9d4e2" stroke-width="1.2"/>
+<rect x="820" y="110" width="380" height="610" rx="10" fill="#ffffff" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="60" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0d2a5c" text-anchor="start">CLIENTE UNITY</text>
+<text x="430" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0d2a5c" text-anchor="start">UNITY GAMING SERVICES</text>
+<text x="840" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0d2a5c" text-anchor="start">SERVIDOR Y ALMACENAMIENTO</text>
+<rect x="60" y="160" width="300" height="64" rx="10" fill="#eaf6f6" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="76" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#152033" text-anchor="start">Escenas y UI</text>
+<text x="76" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">panel Lab 16 · HUD · tienda · partida</text>
+<rect x="60" y="240" width="300" height="64" rx="10" fill="#eef3fb" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="76" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#152033" text-anchor="start">DTOs y SDK UGS</text>
+<text x="76" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">Cloud Code · Cloud Save · Auth · Leaderboards</text>
+<rect x="60" y="320" width="300" height="64" rx="10" fill="#f4f0fb" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="76" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#152033" text-anchor="start">Sesión anónima</text>
+<text x="76" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">token del jugador (no se guarda en disco)</text>
+<rect x="60" y="400" width="300" height="64" rx="10" fill="#fff7e6" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="76" y="426" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#152033" text-anchor="start">Validación de entrada</text>
+<text x="76" y="447" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">idOperacion 1–64 · ids ≤ 64</text>
+<rect x="60" y="480" width="300" height="64" rx="10" fill="#eaf7ee" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="76" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#152033" text-anchor="start">Reintentos</text>
+<text x="76" y="527" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">mismo idOperacion · backoff · sin duplicar</text>
+<rect x="60" y="560" width="300" height="64" rx="10" fill="#f7f7f9" stroke="#c9d4e2" stroke-width="1.2"/>
+<text x="76" y="586" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#152033" text-anchor="start">Evidencia</text>
+<text x="76" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">capturas · JSON · PDF · presentación</text>
+<rect x="430" y="160" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Authentication</text>
+<text x="446" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">jugador anónimo · token por entorno</text>
+<rect x="430" y="232" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Cloud Code · Tienda</text>
+<text x="446" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">14 endpoints · 2026-12-06</text>
+<rect x="430" y="304" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Cloud Code · QuizzerMatch</text>
+<text x="446" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">8 endpoints · 2026-12-01</text>
+<rect x="430" y="376" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Cloud Save</text>
+<text x="446" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">protected / public / default</text>
+<rect x="430" y="448" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="473" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Remote Config</text>
+<text x="446" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">tabla_heroes · rivales_npc · progresion · evento</text>
+<rect x="430" y="520" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Leaderboards</text>
+<text x="446" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">trofeos_dvsc · escritura solo servidor</text>
+<rect x="430" y="592" width="340" height="62" rx="10" fill="#f2f7ff" stroke="#b9cbe6" stroke-width="1.2"/>
+<text x="446" y="617" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Observability</text>
+<text x="446" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">468 logs/30 d · 12 errores</text>
+<rect x="840" y="160" width="320" height="62" rx="10" fill="#f3fbf6" stroke="#b9dcc6" stroke-width="1.2"/>
+<text x="856" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Validación + estado</text>
+<text x="856" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">monedas, héroes, progreso, recibos</text>
+<rect x="840" y="232" width="320" height="62" rx="10" fill="#f3fbf6" stroke="#b9dcc6" stroke-width="1.2"/>
+<text x="856" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Combate y economía</text>
+<text x="856" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">semilla y resultado en el servidor</text>
+<rect x="840" y="304" width="320" height="62" rx="10" fill="#f3fbf6" stroke="#b9dcc6" stroke-width="1.2"/>
+<text x="856" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">LiveOps</text>
+<text x="856" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">evento y oferta evaluados en UTC</text>
+<rect x="840" y="376" width="320" height="62" rx="10" fill="#f3fbf6" stroke="#b9dcc6" stroke-width="1.2"/>
+<text x="856" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Ranking</text>
+<text x="856" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">token de servicio · tier y cierre</text>
+<rect x="840" y="448" width="320" height="62" rx="10" fill="#f3fbf6" stroke="#b9dcc6" stroke-width="1.2"/>
+<text x="856" y="473" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Idempotencia</text>
+<text x="856" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">operaciones: últimos 20 idOperacion</text>
+<rect x="840" y="520" width="320" height="62" rx="10" fill="#f3fbf6" stroke="#b9dcc6" stroke-width="1.2"/>
+<text x="856" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Llaves protegidas</text>
+<text x="856" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">saldos · inventario · operaciones</text>
+<rect x="840" y="592" width="320" height="62" rx="10" fill="#fff4f4" stroke="#e3b4b4" stroke-width="1.2"/>
+<text x="856" y="617" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#152033" text-anchor="start">Evidencia de deriva</text>
+<text x="856" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4a5a72" text-anchor="start">prod Tienda 2026-11-09 vs dev 2026-12-06</text>
+<line x1="360" y1="196" x2="430" y2="191" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="395.0" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">login</text>
+<line x1="360" y1="272" x2="430" y2="263" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="395.0" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">llamadas</text>
+<line x1="360" y1="352" x2="430" y2="407" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="395.0" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">lectura propia</text>
+<line x1="770" y1="191" x2="840" y2="191" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="805.0" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">valida</text>
+<line x1="770" y1="263" x2="840" y2="263" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="805.0" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">decide</text>
+<line x1="770" y1="335" x2="840" y2="335" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="805.0" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">consulta</text>
+<line x1="770" y1="407" x2="840" y2="407" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="805.0" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">config</text>
+<line x1="770" y1="479" x2="840" y2="479" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="805.0" y="473" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">publica</text>
+<line x1="770" y1="551" x2="840" y2="551" stroke="#5b6b82" stroke-width="2.0" marker-end="url(#flecha)"/>
+<text x="805.0" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="middle">escribe</text>
+<rect x="40" y="740" width="1160" height="96" rx="12" fill="#0d2a5c" stroke="#0d2a5c" stroke-width="1.2"/>
+<text x="60" y="770" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Decisiones anotadas (consecuencia + evidencia)</text>
+<text x="60" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#dbe7f7" text-anchor="start">•  El combate se decide en el servidor: el cliente no envía resultado ni semilla.</text>
+<text x="60" y="805" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#dbe7f7" text-anchor="start">•  Las llaves protegidas solo las escribe el token de servicio: 401 comprobado con el token del jugador.</text>
+<text x="60" y="818" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#dbe7f7" text-anchor="start">•  Los reintentos reutilizan el mismo idOperacion: 5 compras y 5 combates aplicados una sola vez.</text>
+<text x="60" y="831" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#dbe7f7" text-anchor="start">•  Deriva de entornos: producción tiene 11 endpoints de Tienda y 5 de QuizzerMatch; development tiene 14 y 8.</text>
+<text x="40" y="850" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#6a7a90" text-anchor="start">Fuente: inventario-lab16.ps1, auditar_escrituras.py, auditar_secretos.py, exportar-logs-lab16.ps1</text>
+</svg>
