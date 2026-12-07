@@ -107,6 +107,8 @@ public class ScenesManager : MonoBehaviour
     public void OptionsScene() => StartTransition("EscenaOpciones");
     public void Winning() => StartTransition("WinnerScene");
 
+    public void Lobby() => StartTransition("Lobby");
+
     public void Quitgame()
     {
         StartCoroutine(QuitRoutine());
